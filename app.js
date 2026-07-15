@@ -1,0 +1,1113 @@
+/* ============================================================
+   Drew Vaughan — Portfolio Landing
+   Interactive "array" mark that doubles as a portfolio dial.
+   Selector math ported 1:1 from the design handoff logic block
+   (markSvgCentered / markSvgMobile / state / handlers).
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(name, attrs) {
+    var el = document.createElementNS(SVGNS, name);
+    if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  // rough gaussian in [-1.5, 1.5]-ish, used for clumped grain scatter
+  function gaussian() { return (Math.random() + Math.random() + Math.random() - 1.5); }
+
+  // true when a full-screen layer (splash / lightbox / contact) covers the page —
+  // the background fields skip drawing to save the frames for what's visible.
+  // A dismissing splash no longer counts: the page must be alive behind the fade.
+  function overlayBusy() {
+    return (els.splash && !els.splash.hidden && !els.splash.classList.contains('dismiss')) ||
+           (els.lightbox && !els.lightbox.hidden) ||
+           (els.contact && !els.contact.hidden);
+  }
+
+  /* ---- work data ----
+     Advertising = real projects. Each project holds one or more Vimeo share URLs
+     (played in the lightbox), optional copy, and optional photos.
+     Directing = placeholders until real links are supplied. */
+  var WORKS = [
+    { mode: 'ad', title: 'Judgement Day', brand: 'Luma AI Dream Brief',
+      videos: ['https://vimeo.com/1177881934?fl=pl&fe=sh'],
+      copy: 'Submission for the Luma AI Dream Brief competition. Based off a script I wrote that, for all the right reasons, died in the presentation.' },
+    { mode: 'ad', title: 'You Don’t Need…', brand: 'Microsoft Copilot',
+      videos: ['https://vimeo.com/1025263470/b714c26ba6?fl=pl&fe=sh'] },
+    { mode: 'ad', title: 'Live Free', brand: 'Sonic',
+      videos: ['https://vimeo.com/982126615/a1dca0a2e9?fl=pl&fe=sh'] },
+    { mode: 'ad', title: 'Spend Your Life Living', brand: 'Northwestern Mutual',
+      videos: ['https://vimeo.com/410285664?fl=pl&fe=sh',
+               'https://vimeo.com/410285190?fl=pl&fe=sh',
+               'https://vimeo.com/410284715?fl=pl&fe=sh'] },
+    { mode: 'ad', title: 'Seize Glory', brand: 'Call of Duty',
+      videos: ['https://vimeo.com/175483537?fl=pl&fe=sh'] },
+    { mode: 'ad', title: 'Chateau JJ', brand: 'Jimmy John’s',
+      videos: ['https://vimeo.com/700975384?fl=pl&fe=sh'],
+      photos: ['assets/jj/jjs0300_HollyCowart.gif',
+               'assets/jj/jjs0201_HollyCowart.webp',
+               'assets/jj/jjs0202_HollyCowart.webp',
+               'assets/jj/jjs0203X_HollyCowart.webp',
+               'assets/jj/jjs0204_HollyCowart.webp',
+               'assets/jj/jjs0207_HollyCowart.webp',
+               'assets/jj/jjs0209_HollyCowart.webp',
+               'assets/jj/jjs0211_HollyCowart.webp',
+               'assets/jj/ChateauJeJe_MATCHES.webp',
+               'assets/jj/AS0A1304.webp',
+               'assets/jj/AS0A2811.webp',
+               'assets/jj/Alts_AS0A1629.webp',
+               'assets/jj/Alts_AS0A7528.webp',
+               'assets/jj/Alts_AS0A7568.webp'] },
+    { mode: 'ad', title: 'Pay Better', brand: 'Afterpay',
+      videos: ['https://vimeo.com/795721838?fl=pl&fe=sh',
+               'https://vimeo.com/795724223?fl=pl&fe=sh',
+               'https://vimeo.com/795724304?fl=pl&fe=sh',
+               'https://vimeo.com/795724320?fl=pl&fe=sh',
+               'https://vimeo.com/795724243?fl=pl&fe=sh'] },
+    { mode: 'ad', title: 'How It’s Done', brand: 'Coors Banquet',
+      videos: ['https://vimeo.com/175486434?fl=pl&fe=sh',
+               'https://vimeo.com/292845912?fl=pl&fe=sh',
+               'https://vimeo.com/292845907?fl=pl&fe=sh',
+               'https://vimeo.com/292847432?fl=pl&fe=sh',
+               'https://vimeo.com/292845905?fl=pl&fe=sh'] },
+    { mode: 'ad', title: 'COD Time', brand: 'Call of Duty',
+      videos: ['https://vimeo.com/143549520?fl=pl&fe=sh',
+               'https://vimeo.com/143549652?fl=pl&fe=sh',
+               'https://vimeo.com/143549651?fl=pl&fe=sh',
+               'https://vimeo.com/143549653?fl=pl&fe=sh',
+               'https://vimeo.com/143208067?fl=pl&fe=sh'] },
+
+    { mode: 'dir', title: 'Proof Of Concept 1', brand: 'Nike Running Spec',
+      videos: ['https://vimeo.com/1176420506?share=copy'] },
+    { mode: 'dir', title: 'Advice | Woman', brand: 'Experimental Short',
+      videos: ['https://vimeo.com/1075509214?share=copy'] },
+    { mode: 'dir', title: 'Advice | Elmo', brand: 'Experimental Short',
+      videos: ['https://vimeo.com/1077281305?share=copy'] },
+    { mode: 'dir', title: 'Climb Higher', brand: 'Branded Docu-Series',
+      videos: ['https://vimeo.com/915746938?share=copy'] },
+    { mode: 'dir', title: 'Fear The Deep', brand: 'Seattle Kraken · Regional Emmy Winner',
+      videos: ['https://vimeo.com/609952468?share=copy'] },
+    { mode: 'dir', title: 'From Ground to Glass', brand: 'High Desert Cactus Vodka',
+      videos: ['https://vimeo.com/612982942?share=copy'] },
+    { mode: 'dir', title: 'Cured', brand: 'Slate Cycle 1 Film',
+      videos: ['https://vimeo.com/1150166220?share=copy'] },
+    { mode: 'dir', title: 'Don’t Let This Love Go to Waste', brand: 'Music Video · Documentary',
+      videos: ['https://vimeo.com/529048431?share=copy'] },
+    { mode: 'dir', title: 'Elvis', brand: 'Beats by Dre Spec',
+      videos: ['https://vimeo.com/373919041?share=copy'] },
+    { mode: 'dir', title: 'Dawes | Things Happen', brand: 'Music Video',
+      videos: ['https://vimeo.com/142750236?share=copy'] }
+  ];
+
+  // per-project centre glyph (runes / sigils) — index into current mode's works
+  var GLYPHS = ['☉','☾','✦','☿','♄','♆','⚚','†','ᚦ','ᛟ','ᚨ','ᛉ','ᛃ','◆','✠','⸸'];
+
+  // vimeo.com/ID or vimeo.com/ID/HASH  ->  player.vimeo.com embed URL
+  function vimeoEmbed(url) {
+    try {
+      var u = new URL(url);
+      var parts = u.pathname.split('/').filter(Boolean);
+      var e = 'https://player.vimeo.com/video/' + parts[0];
+      if (parts[1]) e += '?h=' + parts[1];
+      return e;
+    } catch (err) { return url; }
+  }
+
+  var THEME = {
+    ad:  { line: '#1A1A1A', dotFill: '#1A1A1A', dotStroke: '#E7E7E7', acc: '#B5892E' },
+    dir: { line: '#E7E7E7', dotFill: '#E7E7E7', dotStroke: '#1A1A1A', acc: '#B5892E' }
+  };
+
+  /* ---- state ---- */
+  var state = { idx: 0, mode: 'ad' };
+  var entered = false;   // true once a side is chosen (or a deep link resolved) — gates hash writes
+
+  /* ---- deep links: #/advertising/judgement-day, #/directing/fear-the-deep ---- */
+  function slug(s) {
+    return s.toLowerCase().replace(/[’'…]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function hashFor(w) {
+    return '#/' + (w.mode === 'dir' ? 'directing' : 'advertising') + '/' + slug(w.title);
+  }
+  function workFromHash(h) {
+    var m = /^#\/(advertising|directing)\/([a-z0-9-]+)/.exec(h || '');
+    if (!m) return null;
+    var mode = m[1] === 'directing' ? 'dir' : 'ad';
+    var list = WORKS.filter(function (w) { return w.mode === mode; });
+    for (var i = 0; i < list.length; i++) {
+      if (slug(list[i].title) === m[2]) return { mode: mode, idx: i };
+    }
+    return null;
+  }
+
+  function currentWorks() { return WORKS.filter(function (w) { return w.mode === state.mode; }); }
+  function count() { return currentWorks().length; }
+  function active() { var N = count(); return ((state.idx % N) + N) % N; }
+  function step(d) { state.idx += d; render(); }
+  function setMode(m) { if (state.mode !== m) { state.mode = m; state.idx = 0; rebuildMarks(); render(); } }
+  function select(i) {
+    var N = count(), a = active(), d = ((i - a) % N + N) % N;
+    if (d > N / 2) d -= N;
+    state.idx += d; render();
+  }
+
+  /* ============================================================
+     Corner sun mark  (port of sun(ink, ink, 58, 2))
+     ============================================================ */
+  // radiating-lines mark — straight black spokes from centre, no circle, no sparkle
+  function buildCornerMark() {
+    var cx = 110, cy = 110, N = 24, inner = 6, outer = 104, sw = 3;
+    var svg = svgEl('svg', { width: 58, height: 58, viewBox: '0 0 220 220' });
+    for (var i = 0; i < N; i++) {
+      var a = (i / N) * Math.PI * 2;
+      svg.appendChild(svgEl('line', {
+        x1: cx + Math.cos(a) * inner, y1: cy + Math.sin(a) * inner,
+        x2: cx + Math.cos(a) * outer, y2: cy + Math.sin(a) * outer,
+        stroke: 'currentColor', 'stroke-width': sw
+      }));
+    }
+    return svg;
+  }
+
+  /* ============================================================
+     Desktop mark  (port of markSvgCentered, size 560)
+     Rotating group; active node sits at the bottom pointer.
+     ============================================================ */
+  var desktop = null;
+  function buildDesktopMark() {
+    var size = 560, cx = 280, cy = 280, N = count(), step360 = 360 / N;
+    var svg = svgEl('svg', { width: size, height: size, viewBox: '0 0 ' + size + ' ' + size });
+    svg.style.touchAction = 'none';
+
+    var g = svgEl('g', {});
+    g.style.transformOrigin = cx + 'px ' + cy + 'px';
+    g.style.transition = 'transform 0.6s cubic-bezier(.2,.7,.2,1)';
+
+    var spokes = [];
+    var SP = N * 6;   // multiple of N so every 6th spoke lands exactly on a dot
+    for (var i = 0; i < SP; i++) {
+      var a = (i / SP) * Math.PI * 2;
+      var ln = svgEl('line', {
+        x1: cx + Math.cos(a) * 78,  y1: cy + Math.sin(a) * 78,
+        x2: cx + Math.cos(a) * 250, y2: cy + Math.sin(a) * 250,
+        'stroke-opacity': 0.45, 'stroke-width': 1
+      });
+      spokes.push(ln); g.appendChild(ln);
+    }
+    // one radial arm per work — the work "comes off" the star's edge out to its node
+    var arms = [];
+    for (var m = 0; m < N; m++) {
+      var am = (m * step360) * Math.PI / 180;
+      var arm = svgEl('line', {
+        x1: cx + Math.cos(am) * 64, y1: cy + Math.sin(am) * 64,
+        x2: cx + Math.cos(am) * 244, y2: cy + Math.sin(am) * 244,
+        'stroke-linecap': 'round'
+      });
+      arm.style.transition = 'all 0.4s ease';
+      arms.push(arm); g.appendChild(arm);
+    }
+    var dots = [];
+    for (var d = 0; d < N; d++) {
+      var ang = (d * step360) * Math.PI / 180;
+      var dx = cx + Math.cos(ang) * 250, dy = cy + Math.sin(ang) * 250;
+      var dot = svgEl('circle', { cx: dx, cy: dy, r: 5 });
+      dot.style.transition = 'all 0.4s ease';
+      dot.style.pointerEvents = 'none';
+      dots.push(dot); g.appendChild(dot);
+      // generous invisible hit-target — the visible dot is tiny and the parallax
+      // shifts the wheel under the cursor, so real clicks need room to land
+      var hit = svgEl('circle', { cx: dx, cy: dy, r: 20, fill: 'transparent', 'class': 'dial-dot' });
+      hit.setAttribute('pointer-events', 'all');
+      (function (idx, dotEl) {
+        var tt = svgEl('title');
+        tt.textContent = currentWorks()[idx].title;   // native tooltip on hover
+        hit.appendChild(tt);
+        hit.addEventListener('click', function () {
+          if (idx === active()) openProject(currentWorks()[active()]);   // active dot = open it
+          else select(idx);
+        });
+        hit.addEventListener('pointerenter', function () { if (idx !== active()) dotEl.setAttribute('r', 7); });
+        hit.addEventListener('pointerleave', function () { if (idx !== active()) dotEl.setAttribute('r', 5); });
+      })(d, dot);
+      g.appendChild(hit);
+    }
+    svg.appendChild(g);
+
+    // the sigil in the middle (static — the wheel spins around it; glyph set per project)
+    var core = svgEl('g', { 'class': 'dial-core' });
+    var starRing = svgEl('circle', { cx: cx, cy: cy, r: 34, fill: 'none', 'stroke-width': 1.2, 'stroke-opacity': 0.5 });
+    var spark = svgEl('text', { x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 40, 'font-family': "'Noto Sans Symbols 2','Noto Sans Runic',serif" });
+    spark.style.userSelect = 'none';
+    core.appendChild(starRing); core.appendChild(spark);
+    core.addEventListener('click', function () { openProject(currentWorks()[active()]); });   // sigil opens project
+    svg.appendChild(core);
+
+    // static gold arm — always points straight down to the pointer (does not rotate with the wheel)
+    var staticArm = svgEl('line', { x1: cx, y1: cy + 64, x2: cx, y2: cy + 244, 'stroke-linecap': 'round', 'stroke-width': 2.2 });
+    svg.appendChild(staticArm);
+
+    var py = cy + 250;
+    var ring = svgEl('circle', { cx: cx, cy: py, r: 17, fill: 'none', 'stroke-width': 1.5 });
+    var pdot = svgEl('circle', { cx: cx, cy: py, r: 4.5 });
+    svg.appendChild(ring); svg.appendChild(pdot);
+
+    desktop = { svg: svg, group: g, spokes: spokes, arms: arms, dots: dots, ring: ring, pdot: pdot, starRing: starRing, spark: spark, staticArm: staticArm };
+    bind(svg);
+    return svg;
+  }
+
+  /* ============================================================
+     Mobile mark  (port of markSvgMobile, size 300)
+     No rotating group — each node's angle carries the rotation;
+     active node lands at 3 o'clock. Outer + inner rings.
+     ============================================================ */
+  var mobile = null;
+  function buildMobileMark() {
+    var size = 300, cx = 150, cy = 150, N = count();
+    var svg = svgEl('svg', { width: size, height: size, viewBox: '0 0 ' + size + ' ' + size });
+    svg.style.touchAction = 'none';
+
+    // spokes live in a rotating group so they stay aligned with the (rotating) dots
+    var spokes = [];
+    var spokesG = svgEl('g', {});
+    spokesG.style.transformOrigin = cx + 'px ' + cy + 'px';
+    spokesG.style.transition = 'transform 0.4s ease';
+    var SP = N * 6;   // multiple of N so every 6th spoke lands exactly on a dot
+    for (var i = 0; i < SP; i++) {
+      var a = (i / SP) * Math.PI * 2;
+      var ln = svgEl('line', {
+        x1: cx + Math.cos(a) * 40,  y1: cy + Math.sin(a) * 40,
+        x2: cx + Math.cos(a) * 128, y2: cy + Math.sin(a) * 128,
+        'stroke-width': 0.6, opacity: 0.4
+      });
+      spokes.push(ln); spokesG.appendChild(ln);
+    }
+    svg.appendChild(spokesG);
+    var outer = svgEl('circle', { cx: cx, cy: cy, r: 110, fill: 'none', 'stroke-width': 0.8, opacity: 0.5 });
+    var inner = svgEl('circle', { cx: cx, cy: cy, r: 34, fill: 'none', 'stroke-width': 1.2 });
+    svg.appendChild(outer); svg.appendChild(inner);
+
+    // radial arm per work (positioned each render), then nodes, then the centre star
+    var arms = [];
+    for (var m = 0; m < N; m++) {
+      var arm = svgEl('line', { 'stroke-linecap': 'round' });
+      arm.style.transition = 'all 0.4s ease';
+      arms.push(arm); svg.appendChild(arm);
+    }
+    var dots = [], hits = [];
+    for (var d = 0; d < N; d++) {
+      var dot = svgEl('circle', { r: 4 });
+      dot.style.transition = 'all 0.4s ease';
+      dot.style.pointerEvents = 'none';
+      dots.push(dot); svg.appendChild(dot);
+      var hit = svgEl('circle', { r: 16, fill: 'transparent', 'class': 'dial-dot' });
+      hit.setAttribute('pointer-events', 'all');
+      (function (idx) {
+        var tt = svgEl('title');
+        tt.textContent = currentWorks()[idx].title;
+        hit.appendChild(tt);
+        hit.addEventListener('click', function () {
+          if (idx === active()) openProject(currentWorks()[active()]);
+          else select(idx);
+        });
+      })(d);
+      hits.push(hit); svg.appendChild(hit);
+    }
+    // static gold arm — always points straight down to the pointer (does not rotate)
+    var staticArm = svgEl('line', { x1: cx, y1: cy + 36, x2: cx, y2: cy + 104, 'stroke-linecap': 'round', 'stroke-width': 2 });
+    svg.appendChild(staticArm);
+    // bottom pointer ring (active node rotates here, matching desktop)
+    var ring = svgEl('circle', { cx: cx, cy: cy + 110, r: 13, fill: 'none', 'stroke-width': 1.5 });
+    svg.appendChild(ring);
+    var spark = svgEl('text', { x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 26, 'font-family': "'Noto Sans Symbols 2','Noto Sans Runic',serif", 'class': 'dial-core' });
+    spark.style.userSelect = 'none';
+    spark.addEventListener('click', function () { openProject(currentWorks()[active()]); });
+    svg.appendChild(spark);
+
+    mobile = { svg: svg, spokes: spokes, spokesGroup: spokesG, outer: outer, inner: inner, arms: arms, dots: dots, hits: hits, ring: ring, spark: spark, staticArm: staticArm };
+    bind(svg);
+    return svg;
+  }
+
+  // (re)build both marks for the current mode's node count — call on mode switch
+  function rebuildMarks() {
+    els.markDesktop.innerHTML = '';
+    els.markMobile.innerHTML = '';
+    els.markDesktop.appendChild(buildDesktopMark());
+    els.markMobile.appendChild(buildMobileMark());
+  }
+
+  /* ============================================================
+     Render — update colours, rotation, active node, and text
+     ============================================================ */
+  // randomly assign a distinct centre glyph to each project (per mode), once
+  function assignGlyphs() {
+    ['ad', 'dir'].forEach(function (mode) {
+      var pool = GLYPHS.slice();
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      }
+      var k = 0;
+      WORKS.forEach(function (w) { if (w.mode === mode) { w.glyph = pool[k % pool.length]; k++; } });
+    });
+  }
+
+  // centre a glyph inside its ring on both axes using its measured ink box,
+  // plus a small optical nudge down (symbol boxes carry descender space, so the
+  // visible ink reads high when the box is centred).
+  function centerGlyph(el, cx, cy, opticalDy) {
+    el.setAttribute('text-anchor', 'middle');
+    el.setAttribute('dominant-baseline', 'alphabetic');
+    el.setAttribute('x', cx);
+    el.setAttribute('y', cy);
+    var b = null;
+    try { b = el.getBBox(); } catch (e) {}
+    if (b && b.width && b.height) {
+      el.setAttribute('x', cx + (cx - (b.x + b.width / 2)));
+      el.setAttribute('y', cy + (cy - (b.y + b.height / 2)) + (opticalDy || 0));
+    } else {
+      el.setAttribute('dominant-baseline', 'central');
+    }
+  }
+
+  function render() {
+    var mode = state.mode, t = THEME[mode], N = count(), stepDeg = 360 / N;
+    var a = active(), rot = 90 - state.idx * stepDeg, w = currentWorks()[a];
+    var glyph = w.glyph || GLYPHS[a % GLYPHS.length];
+
+    document.body.setAttribute('data-mode', mode);
+
+    // toggle buttons
+    var adOn = mode === 'ad';
+    els.toggleAd.classList.toggle('is-active', adOn);
+    els.toggleDir.classList.toggle('is-active', !adOn);
+    els.toggleAd.setAttribute('aria-selected', adOn ? 'true' : 'false');
+    els.toggleDir.setAttribute('aria-selected', adOn ? 'false' : 'true');
+
+    // ---- desktop mark ----
+    if (desktop) {
+      desktop.group.style.transform = 'rotate(' + rot + 'deg)';
+      desktop.spokes.forEach(function (s) { s.setAttribute('stroke', t.line); });
+      desktop.arms.forEach(function (arm) {   // rotating arms stay faint; the gold arm is static
+        arm.setAttribute('stroke', t.line);
+        arm.setAttribute('stroke-opacity', 0.22);
+        arm.setAttribute('stroke-width', 1);
+      });
+      desktop.staticArm.setAttribute('stroke', t.acc);
+      desktop.staticArm.setAttribute('stroke-opacity', 0.95);
+      desktop.dots.forEach(function (dot, i) {
+        var on = i === a;
+        dot.setAttribute('r', on ? 9 : 5);
+        dot.setAttribute('fill', on ? t.acc : t.dotFill);
+        dot.setAttribute('stroke', t.dotStroke);
+        dot.setAttribute('stroke-width', on ? 3 : 2);
+      });
+      desktop.ring.setAttribute('stroke', t.acc);
+      desktop.pdot.setAttribute('fill', t.acc);
+      desktop.starRing.setAttribute('stroke', t.acc);
+      desktop.spark.setAttribute('fill', t.acc);
+      desktop.spark.textContent = glyph;
+      centerGlyph(desktop.spark, 280, 280, 4);
+    }
+
+    // ---- mobile mark ----
+    if (mobile) {
+      var cx = 150, cy = 150, r = 110;
+      mobile.spokesGroup.style.transform = 'rotate(' + rot + 'deg)';   // rotate spokes with the dots
+      mobile.spokes.forEach(function (s) { s.setAttribute('stroke', t.line); });
+      mobile.outer.setAttribute('stroke', t.line);
+      mobile.inner.setAttribute('stroke', t.acc);
+      mobile.arms.forEach(function (arm, i) {   // rotating arms stay faint; the gold arm is static
+        var ang = ((i * stepDeg + rot) * Math.PI) / 180;
+        arm.setAttribute('x1', cx + Math.cos(ang) * 36);
+        arm.setAttribute('y1', cy + Math.sin(ang) * 36);
+        arm.setAttribute('x2', cx + Math.cos(ang) * 104);
+        arm.setAttribute('y2', cy + Math.sin(ang) * 104);
+        arm.setAttribute('stroke', t.line);
+        arm.setAttribute('stroke-opacity', 0.22);
+        arm.setAttribute('stroke-width', 0.9);
+      });
+      mobile.staticArm.setAttribute('stroke', t.acc);
+      mobile.staticArm.setAttribute('stroke-opacity', 0.95);
+      mobile.dots.forEach(function (dot, i) {
+        var ang = ((i * stepDeg + rot) * Math.PI) / 180;
+        var on = i === a;
+        var px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r;
+        dot.setAttribute('cx', px);
+        dot.setAttribute('cy', py);
+        dot.setAttribute('r', on ? 8 : 4);
+        dot.setAttribute('fill', on ? t.acc : t.dotFill);
+        dot.setAttribute('stroke', t.dotStroke);
+        dot.setAttribute('stroke-width', on ? 2 : 1);
+        mobile.hits[i].setAttribute('cx', px);   // hit-target follows its dot
+        mobile.hits[i].setAttribute('cy', py);
+      });
+      mobile.ring.setAttribute('stroke', t.acc);
+      mobile.spark.setAttribute('fill', t.acc);
+      mobile.spark.textContent = glyph;
+      centerGlyph(mobile.spark, 150, 150, 2.5);
+    }
+
+    // ---- text ----  (brand sits where the film count used to)
+    var changed = els.title.textContent !== w.title;
+    els.title.textContent = w.title;
+    els.meta.textContent = w.brand || (w.kind ? w.kind + '  ·  ' + w.year + '  ·  ' + w.role : '');
+    els.index.textContent = pad(a + 1) + ' / ' + pad(N);
+    els.viewProject.href = (w.videos && w.videos[0]) || w.url || 'https://www.hiredrew.com';
+    if (changed && els.activeWrap) {   // re-run the slide-up on every project change
+      els.activeWrap.classList.remove('swap-in');
+      void els.activeWrap.offsetWidth;
+      els.activeWrap.classList.add('swap-in');
+    }
+
+    // keep the mobile browser chrome in step with the palette
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', mode === 'dir' ? '#1A1A1A' : '#E7E7E7');
+
+    // deep link — the URL always names the active project (shareable)
+    if (entered) {
+      try { history.replaceState(null, '', hashFor(w)); } catch (e) {}
+    }
+  }
+
+  function pad(n) { return String(n).length < 2 ? '0' + n : String(n); }
+
+  /* ============================================================
+     Interaction binding — wheel / drag / keys  (port of bind)
+     ============================================================ */
+  var keyBound = false;
+  function bind(node) {
+    if (!node || node.__ccBound) return;
+    node.__ccBound = true;
+
+    var acc = 0;
+    node.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      acc += e.deltaY;
+      if (Math.abs(acc) > 110) { step(acc > 0 ? 1 : -1); acc = 0; }
+    }, { passive: false });
+
+    var dragging = false, lastA = 0, dacc = 0, vel = 0, lastT = 0;
+    var downX = 0, downY = 0, captured = false, pid = null;
+    function ang(e) {
+      var r = node.getBoundingClientRect();
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+    }
+    node.addEventListener('pointerdown', function (e) {
+      dragging = true; lastA = ang(e); vel = 0; lastT = performance.now();
+      downX = e.clientX; downY = e.clientY; captured = false; pid = e.pointerId;
+      // NOTE: do NOT capture the pointer here — capturing retargets the eventual
+      // click to the svg, which silently swallows clicks on the dots.
+    });
+    node.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      if (!captured) {
+        var mx = e.clientX - downX, my = e.clientY - downY;
+        if (mx * mx + my * my < 36) return;         // <6px — still a click, leave it alone
+        captured = true;                             // it's a drag: claim the pointer now
+        try { node.setPointerCapture(pid); } catch (err) {}
+        lastA = ang(e); lastT = performance.now();
+        return;
+      }
+      var aa = ang(e), d = aa - lastA;
+      if (d > Math.PI) d -= 2 * Math.PI;
+      if (d < -Math.PI) d += 2 * Math.PI;
+      dacc += d;
+      var now = performance.now();
+      vel = 0.72 * vel + 0.28 * (d / Math.max(1, now - lastT));   // smoothed rad/ms
+      lastT = now;
+      var stepR = (2 * Math.PI) / count();
+      if (Math.abs(dacc) > stepR * 0.6) { step(dacc > 0 ? 1 : -1); dacc = 0; }
+      lastA = aa;
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false; dacc = 0;
+      // flick inertia — a fast release carries the wheel a few extra steps
+      if (captured && performance.now() - lastT < 90 && Math.abs(vel) > 0.0016) {
+        var extra = Math.round(vel * 520);
+        if (extra > 4) extra = 4;
+        if (extra < -4) extra = -4;
+        if (extra) step(extra);
+      }
+      captured = false; vel = 0;
+    }
+    node.addEventListener('pointerup', endDrag);
+    node.addEventListener('pointercancel', endDrag);
+
+    if (!keyBound) {
+      keyBound = true;
+      window.addEventListener('keydown', function (e) {
+        if (overlayBusy()) return;   // don't spin the wheel behind splash/lightbox/contact
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        else if (e.key === 'Enter' && document.activeElement === document.body) {
+          openProject(currentWorks()[active()]);
+        }
+      });
+    }
+  }
+
+  /* ---- cursor parallax across the hero (desktop). Halo motion is left to the
+         CSS gravitational swirl so it isn't overridden here. ---- */
+  function bindParallax() {
+    var hero = els.hero;
+    var markD = els.markDesktop;
+    hero.addEventListener('pointermove', function (e) {
+      if (window.matchMedia('(max-width: 760px)').matches) return;
+      var r = hero.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      markD.style.transform = 'translate(' + (dx * 30) + 'px,' + (dy * 30) + 'px)';
+    });
+    hero.addEventListener('pointerleave', function () { markD.style.transform = ''; });
+  }
+
+  /* ============================================================
+     Project lightbox
+     ============================================================ */
+  function openProject(w) {
+    if (!w) return;
+    var hasContent = (w.videos && w.videos.length) || (w.photos && w.photos.length) || w.copy;
+    if (!hasContent) return;
+    els.lbTitle.textContent = w.title;
+    els.lbBrand.textContent = w.brand || '';
+    els.lbCopy.textContent = w.copy || '';
+    els.lbBody.innerHTML = '';
+
+    (w.videos || []).forEach(function (v, i) {
+      var stage = document.createElement('div');
+      stage.className = 'lb-stage';          // carries the scatter-grain frame
+      var canvas = document.createElement('canvas');
+      canvas.className = 'lb-grain';
+      canvas.setAttribute('aria-hidden', 'true');
+      stage.appendChild(canvas);
+      var wrap = document.createElement('div');
+      wrap.className = 'lb-video';
+      var f = document.createElement('iframe');
+      f.src = vimeoEmbed(v);
+      f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('loading', 'lazy');
+      f.title = w.title + (w.videos.length > 1 ? ' — film ' + (i + 1) : '');
+      wrap.appendChild(f);
+      stage.appendChild(wrap);
+      els.lbBody.appendChild(stage);
+    });
+
+    if (w.photos && w.photos.length) {
+      var label = document.createElement('div');
+      label.className = 'lb-section-label';
+      label.textContent = 'Stills';
+      els.lbBody.appendChild(label);
+      var grid = document.createElement('div');
+      grid.className = 'lb-stills';
+      w.photos.forEach(function (src) {
+        var img = document.createElement('img');
+        img.src = src; img.loading = 'lazy'; img.alt = w.title;
+        grid.appendChild(img);
+      });
+      els.lbBody.appendChild(grid);
+    }
+
+    els.lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    els.lbClose.focus();
+    startGrain();   // waits internally until the players have real dimensions
+  }
+
+  function closeLightbox() {
+    els.lightbox.hidden = true;
+    els.lbBody.innerHTML = '';   // stop playback
+    document.body.style.overflow = '';
+  }
+
+  /* ---- contact overlay ---- */
+  function openContact() {
+    els.contact.hidden = false;
+    document.body.style.overflow = 'hidden';
+    els.ccClose.focus();
+  }
+  function closeContact() {
+    els.contact.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  // generate persistent clumped-grain particles hugging a player's edge
+  function buildGrain(stage) {
+    var canvas = stage.querySelector('.lb-grain');
+    var video = stage.querySelector('.lb-video');
+    if (!canvas || !video) return;
+    var sr = stage.getBoundingClientRect(), vr = video.getBoundingClientRect();
+    var W = sr.width, H = sr.height;
+    if (W < 4 || H < 4) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var vx = vr.left - sr.left, vy = vr.top - sr.top, vw = vr.width, vh = vr.height;
+    var perim = 2 * (vw + vh);
+    var clumps = Math.max(24, Math.round(perim / 24));
+    var pts = [];
+    for (var c = 0; c < clumps; c++) {
+      var t = Math.random() * perim, px, py, nx, ny;   // walk the border, note outward normal
+      if (t < vw)            { px = vx + t;               py = vy;               nx = 0;  ny = -1; }
+      else if (t < vw + vh)  { px = vx + vw;              py = vy + (t - vw);    nx = 1;  ny = 0;  }
+      else if (t < 2*vw+vh)  { px = vx + vw - (t-vw-vh);  py = vy + vh;          nx = 0;  ny = 1;  }
+      else                   { px = vx;                   py = vy + vh - (t-2*vw-vh); nx = -1; ny = 0; }
+      var count = 5 + Math.floor(Math.random() * 42);
+      var sigma = 2 + Math.random() * 9;
+      for (var d = 0; d < count; d++) {
+        pts.push({
+          x: px + gaussian() * sigma + nx * Math.abs(gaussian()) * sigma * 1.1,
+          y: py + gaussian() * sigma + ny * Math.abs(gaussian()) * sigma * 1.1,
+          r: 0.28 + Math.random() * 0.85,
+          base: 0.08 + Math.random() * 0.42,
+          tw: 0.012 + Math.random() * 0.05,   // twinkle speed
+          ph: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    canvas.__grain = { ctx: ctx, W: W, H: H, pts: pts };
+  }
+
+  // one loop twinkles the grain around every player while the lightbox is open
+  var grainRAF = null, grainT = 0;
+  function drawGrainOnce() {
+    grainT++;
+    var col = document.body.getAttribute('data-mode') === 'dir' ? '231,231,231' : '26,26,26';
+    var stages = els.lbBody.querySelectorAll('.lb-stage');
+    for (var s = 0; s < stages.length; s++) {
+      var canvas = stages[s].querySelector('.lb-grain');
+      var g = canvas && canvas.__grain;
+      if (!g) continue;
+      g.ctx.clearRect(0, 0, g.W, g.H);
+      for (var i = 0; i < g.pts.length; i++) {
+        var p = g.pts[i];
+        var tw = 0.5 + 0.5 * Math.sin(grainT * p.tw + p.ph);
+        var a = p.base * (0.2 + 0.8 * tw);
+        g.ctx.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
+        g.ctx.beginPath();
+        g.ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        g.ctx.fill();
+      }
+    }
+  }
+  function grainFrame() {
+    if (!els.lightbox || els.lightbox.hidden) { grainRAF = null; return; }
+    drawGrainOnce();
+    grainRAF = requestAnimationFrame(grainFrame);
+  }
+  function startGrain(retry) {
+    var stages = els.lbBody.querySelectorAll('.lb-stage');
+    // wait until the players have real layout dimensions
+    if (stages.length && stages[0].getBoundingClientRect().width < 4 && (retry || 0) < 40) {
+      requestAnimationFrame(function () { startGrain((retry || 0) + 1); });
+      return;
+    }
+    for (var i = 0; i < stages.length; i++) buildGrain(stages[i]);
+    if (grainRAF) { cancelAnimationFrame(grainRAF); grainRAF = null; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { drawGrainOnce(); return; }
+    grainRAF = requestAnimationFrame(grainFrame);
+  }
+
+  /* ============================================================
+     Gravity field — grain streams inward and is absorbed at the
+     black-hole core behind the star.
+     ============================================================ */
+  function initGravity() {
+    var canvas = document.getElementById('gravity');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var stage = canvas.parentNode;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, cx = 0, cy = 0, Rout = 0, coreR = 30;
+    var parts = [];
+
+    function measure() {
+      var r = stage.getBoundingClientRect();
+      W = r.width; H = r.height;
+      if (!W || !H) return;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2; cy = H / 2;
+      Rout = Math.min(W, H) / 2 * 0.98;
+      coreR = Math.max(22, Rout * 0.13);
+    }
+    function spawn(p, initial) {
+      p.a = Math.random() * Math.PI * 2;
+      p.r = initial ? Rout * (0.1 + Math.random() * 0.9) : Rout * (0.9 + Math.random() * 0.14);
+      p.speed = 0.16 + Math.random() * 0.2;    // coherent inward drift, everything falls in
+      p.size = 0.5 + Math.random() * 1.1;
+      return p;
+    }
+    measure();
+    for (var i = 0; i < 2600; i++) parts.push(spawn({}, true));   // dense grain field
+    window.addEventListener('resize', measure);
+
+    function frame() {
+      if (!W) { measure(); requestAnimationFrame(frame); return; }
+      if (!reduce && overlayBusy()) { requestAnimationFrame(frame); return; }   // covered — skip the work
+      ctx.clearRect(0, 0, W, H);
+      var dark = document.body.getAttribute('data-mode') === 'dir';
+      var col = dark ? '231,231,231' : '26,26,26';
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.r -= p.speed;        // the whole field drifts inward together
+        p.a += 0.001;          // slow, uniform accretion swirl
+        if (p.r <= coreR) { spawn(p); continue; }  // absorbed → respawn at the rim
+        var x = cx + Math.cos(p.a) * p.r, y = cy + Math.sin(p.a) * p.r;
+        var alpha = Math.min(0.5, (p.r - coreR) / 60) * Math.min(1, (Rout - p.r) / 40);
+        if (alpha <= 0.02) continue;
+        ctx.fillStyle = 'rgba(' + col + ',' + alpha.toFixed(3) + ')';
+        ctx.fillRect(x, y, p.size, p.size);
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ============================================================
+     Ambient grain — the same fine grain, scattered across the whole
+     page and gently twinkling, so the empty space isn't so vacant.
+     ============================================================ */
+  function initAmbient() {
+    var canvas = document.getElementById('ambient');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, t = 0, dots = [];
+    function makeDots() {
+      dots = [];
+      var n = Math.min(2600, Math.floor(W * H / 620));
+      for (var i = 0; i < n; i++) {
+        var star = Math.random() < 0.17;            // ~1 in 6 is a twinkling sparkle
+        dots.push({
+          x: Math.random() * W, y: Math.random() * H,
+          star: star,
+          sz: star ? (1.4 + Math.random() * 1.7) : (0.5 + Math.random() * 1.0),
+          base: star ? (0.34 + Math.random() * 0.42) : (0.08 + Math.random() * 0.28),
+          tw: (star ? 0.012 : 0.006) + Math.random() * 0.03,   // twinkle speed
+          ph: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    function measure() {
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      makeDots();
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    function frame() {
+      if (!reduce && overlayBusy()) { requestAnimationFrame(frame); return; }   // covered — skip the work
+      ctx.clearRect(0, 0, W, H);
+      var dark = document.body.getAttribute('data-mode') === 'dir';
+      var col = dark ? '231,231,231' : '26,26,26';
+      var mul = dark ? 1 : 1.35;   // dark grain on white needs a little more weight
+      t++;
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        var tw = 0.5 + 0.5 * Math.sin(t * d.tw + d.ph);
+        var a = Math.min(0.85, d.base * (0.3 + 0.7 * tw) * mul);
+        ctx.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
+        if (d.star) {                  // 4-point sparkle — reads as an intentional star
+          var c = d.sz;
+          ctx.fillRect(d.x - c, d.y - 0.45, c * 2, 0.9);
+          ctx.fillRect(d.x - 0.45, d.y - c, 0.9, c * 2);
+        } else {
+          ctx.fillRect(d.x, d.y, d.sz, d.sz);
+        }
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ============================================================
+     Grain cursor trail (full-page canvas)
+     ============================================================ */
+  function initTrail() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = document.getElementById('trail');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() {
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    var parts = [], lastX = null, lastY = null;
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var x = e.clientX, y = e.clientY;
+      var moved = lastX === null ? 8 : Math.sqrt((x - lastX) * (x - lastX) + (y - lastY) * (y - lastY));
+      lastX = x; lastY = y;
+      var n = Math.min(7, 1 + Math.floor(moved / 5));
+      for (var i = 0; i < n; i++) {
+        parts.push({
+          x: x + gaussian() * 3.2,
+          y: y + gaussian() * 3.2,
+          r: 0.35 + Math.random() * 1.15,
+          a: 0.30 + Math.random() * 0.45,
+          vx: gaussian() * 0.22,
+          vy: gaussian() * 0.22 + 0.12,
+          decay: 0.89 + Math.random() * 0.07
+        });
+      }
+      if (parts.length > 700) parts.splice(0, parts.length - 700);
+    }, { passive: true });
+
+    function frame() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      var dark = document.body.getAttribute('data-mode') === 'dir';
+      var col = dark ? '231,231,231' : '26,26,26';
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        p.x += p.vx; p.y += p.vy; p.a *= p.decay;
+        if (p.a < 0.02) { parts.splice(i, 1); continue; }
+        ctx.fillStyle = 'rgba(' + col + ',' + p.a.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ============================================================
+     Entry splash (CREATIVE / DIRECTOR)
+     ============================================================ */
+  // black-hole field for the splash — grain streams into the centre seam from
+  // both halves (dark grain on the light side, light grain on the dark side).
+  function initSplashGravity(canvas) {
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, cx = 0, cy = 0, maxR = 0, core = 26, t = 0;
+    var parts = [], stars = [];
+    function makeStars() {
+      stars = [];
+      var n = Math.min(180, Math.floor(W * H / 11000));
+      for (var i = 0; i < n; i++) {
+        stars.push({
+          x: Math.random() * W, y: Math.random() * H,
+          base: 0.35 + Math.random() * 0.6,
+          sz: 0.7 + Math.random() * 1.7,
+          tw: 0.015 + Math.random() * 0.05,   // twinkle speed
+          ph: Math.random() * Math.PI * 2,
+          cross: Math.random() < 0.28          // some render as 4-point sparkles
+        });
+      }
+    }
+    function measure() {
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2; cy = H / 2;
+      maxR = Math.sqrt(cx * cx + cy * cy);
+      makeStars();
+    }
+    function spawn(p, initial) {
+      p.a = Math.random() * Math.PI * 2;
+      p.r = (initial ? (0.06 + Math.random() * 0.94) : (0.86 + Math.random() * 0.18)) * maxR;
+      p.speed = 0.22 + Math.random() * 0.4;
+      p.size = 0.5 + Math.random() * 1.1;
+      return p;
+    }
+    measure();
+    var COUNT = Math.min(6000, Math.floor(W * H / 220));
+    for (var i = 0; i < COUNT; i++) parts.push(spawn({}, true));
+    window.addEventListener('resize', measure);
+
+    function frame() {
+      if (!els.splash || els.splash.hidden) return;   // stop once the splash is gone
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.r -= p.speed;          // coherent inward pull
+        p.a += 0.0007;           // slow accretion swirl
+        if (p.r <= core) { spawn(p); continue; }
+        var x = cx + Math.cos(p.a) * p.r, y = cy + Math.sin(p.a) * p.r;
+        var alpha = Math.min(0.5, (p.r - core) / 44);
+        ctx.fillStyle = (x < cx ? 'rgba(26,26,26,' : 'rgba(231,231,231,') + alpha.toFixed(3) + ')';
+        ctx.fillRect(x, y, p.size, p.size);
+      }
+      // twinkling stars — dark on the light half, light on the dark half
+      t++;
+      for (var s = 0; s < stars.length; s++) {
+        var st = stars[s];
+        var tw = 0.5 + 0.5 * Math.sin(t * st.tw + st.ph);
+        var a = st.base * (0.12 + 0.88 * tw);
+        ctx.fillStyle = (st.x < cx ? 'rgba(26,26,26,' : 'rgba(231,231,231,') + a.toFixed(3) + ')';
+        if (st.cross) {
+          var c = st.sz * 1.7;
+          ctx.fillRect(st.x - c, st.y - 0.4, c * 2, 0.8);
+          ctx.fillRect(st.x - 0.4, st.y - c, 0.8, c * 2);
+        } else {
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.sz, 0, 6.2832); ctx.fill();
+        }
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function enterSite(mode) {
+    state.mode = mode;
+    state.idx = Math.floor(Math.random() * count());
+    entered = true;
+    rebuildMarks();
+    render();
+    if (els.splash) {
+      els.splash.classList.add('dismiss');
+      setTimeout(function () { els.splash.hidden = true; }, 700);
+    }
+  }
+
+  function setupSplash() {
+    if (els.splashGrain) initSplashGravity(els.splashGrain);
+    var halves = els.splash.querySelectorAll('.splash-half');
+    Array.prototype.forEach.call(halves, function (h) {
+      var m = h.getAttribute('data-mode');
+      var cls = m === 'ad' ? 'hover-ad' : 'hover-dir';
+      h.addEventListener('mouseenter', function () { els.splash.classList.add(cls); });
+      h.addEventListener('mouseleave', function () { els.splash.classList.remove(cls); });
+      h.addEventListener('click', function () { enterSite(m); });
+    });
+  }
+
+  /* ============================================================
+     Init
+     ============================================================ */
+  var els = {};
+  function init() {
+    els.hero        = document.getElementById('hero');
+    els.cornerMark  = document.getElementById('cornerMark');
+    els.markDesktop = document.getElementById('markDesktop');
+    els.markMobile  = document.getElementById('markMobile');
+    els.toggleAd    = document.getElementById('toggleAd');
+    els.toggleDir   = document.getElementById('toggleDir');
+    els.title       = document.getElementById('activeTitle');
+    els.meta        = document.getElementById('activeMeta');
+    els.activeWrap  = document.querySelector('.active');
+    els.index       = document.getElementById('indexLabel');
+    els.viewProject = document.getElementById('viewProject');
+    els.lightbox    = document.getElementById('lightbox');
+    els.lbTitle     = document.getElementById('lbTitle');
+    els.lbBrand     = document.getElementById('lbBrand');
+    els.lbCopy      = document.getElementById('lbCopy');
+    els.lbBody      = document.getElementById('lbBody');
+    els.lbClose     = document.getElementById('lbClose');
+    els.contact     = document.getElementById('contact');
+    els.ccClose     = document.getElementById('ccClose');
+    els.splash      = document.getElementById('splash');
+    els.splashGrain = document.getElementById('splashGrain');
+
+    els.cornerMark.appendChild(buildCornerMark());
+    document.getElementById('contactMark').appendChild(buildCornerMark());
+
+    // entry: a shared deep link goes straight to its project; otherwise the splash shows
+    var deep = workFromHash(location.hash);
+    state.mode = deep ? deep.mode : 'ad';
+    rebuildMarks();
+
+    els.toggleAd.addEventListener('click', function () { setMode('ad'); });
+    els.toggleDir.addEventListener('click', function () { setMode('dir'); });
+    document.getElementById('prevWork').addEventListener('click', function () { step(-1); });
+    document.getElementById('nextWork').addEventListener('click', function () { step(1); });
+
+    function openActive(e) { if (e) e.preventDefault(); openProject(currentWorks()[active()]); }
+    els.viewProject.addEventListener('click', openActive);
+    els.title.style.cursor = 'pointer';
+    els.title.addEventListener('click', openActive);
+
+    els.lightbox.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-close')) closeLightbox();
+    });
+
+    // contact overlay
+    document.getElementById('contactLink').addEventListener('click', function (e) { e.preventDefault(); openContact(); });
+    els.contact.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-cclose')) closeContact();
+    });
+    var cimg = document.getElementById('contactImg');
+    function contactImgFailed() {
+      cimg.style.display = 'none';
+      document.getElementById('contactPhoto').classList.add('noimg');
+    }
+    cimg.addEventListener('error', contactImgFailed);
+    if (cimg.complete && cimg.naturalWidth === 0) contactImgFailed();  // already errored before listener
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!els.lightbox.hidden) closeLightbox();
+      else if (!els.contact.hidden) closeContact();
+    });
+
+    var resizeT;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(function () {
+        render();                                   // re-centre glyph for the visible mark
+        if (!els.lightbox.hidden) startGrain();     // rebuild grain for the new size
+      }, 150);
+    });
+
+    assignGlyphs();
+    if (deep) { state.idx = deep.idx; entered = true; }               // deep link → exact project
+    else state.idx = Math.floor(Math.random() * count());             // otherwise random landing
+    initAmbient();
+    initGravity();
+    initTrail();
+    bindParallax();
+    render();
+    // rune fonts often load after first paint — re-centre glyphs once they're ready
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
+
+    // splash shows on every visit — except when arriving via a shared deep link
+    if (els.splash) {
+      if (deep) els.splash.hidden = true;
+      else setupSplash();
+    }
+
+    // back/forward or hand-edited hashes re-route the wheel
+    window.addEventListener('hashchange', function () {
+      var d = workFromHash(location.hash);
+      if (!d) return;
+      entered = true;
+      if (d.mode !== state.mode) { state.mode = d.mode; state.idx = d.idx; rebuildMarks(); render(); }
+      else if (d.idx !== active()) select(d.idx);
+      if (els.splash && !els.splash.hidden) els.splash.hidden = true;
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
