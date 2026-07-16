@@ -65,8 +65,8 @@
     { "@type": "CreativeWork", "position": 7,  "name": "Pay Better", "sourceOrganization": "Afterpay", "genre": "Campaign" },
     { "@type": "CreativeWork", "position": 8,  "name": "How It's Done", "sourceOrganization": "Coors Banquet", "genre": "Campaign" },
     { "@type": "CreativeWork", "position": 9,  "name": "COD Time", "sourceOrganization": "Call of Duty", "genre": "Campaign" },
-    { "@type": "CreativeWork", "position": 10, "name": "Proof Of Concept 1", "sourceOrganization": "Nike Running Spec", "genre": "Spec Commercial" },
-    { "@type": "CreativeWork", "position": 11, "name": "Advice | Woman", "genre": "Experimental Short" },
+    { "@type": "CreativeWork", "position": 10, "name": "Advice | Woman", "genre": "Experimental Short" },
+    { "@type": "CreativeWork", "position": 11, "name": "Proof Of Concept 1", "sourceOrganization": "Nike Running Spec", "genre": "Spec Commercial" },
     { "@type": "CreativeWork", "position": 12, "name": "Advice | Elmo", "genre": "Experimental Short" },
     { "@type": "CreativeWork", "position": 13, "name": "Climb Higher", "genre": "Branded Docu-Series" },
     { "@type": "CreativeWork", "position": 14, "name": "Fear The Deep", "sourceOrganization": "Seattle Kraken", "genre": "Branded Film", "award": "Regional Emmy" },
@@ -103,8 +103,8 @@
     </ul>
     <h2>Directing work</h2>
     <ul>
-      <li>Proof Of Concept 1 — Nike Running Spec</li>
       <li>Advice | Woman — Experimental Short</li>
+      <li>Proof Of Concept 1 — Nike Running Spec</li>
       <li>Advice | Elmo — Experimental Short</li>
       <li>Climb Higher — Branded Docu-Series</li>
       <li>Fear The Deep — Seattle Kraken (Regional Emmy Winner)</li>
@@ -147,6 +147,8 @@
 
     <!-- array mark / portfolio dial -->
     <div class="stage" id="stage">
+      <!-- ghost thumbnail — the active project's footage bleeding out from the dial -->
+      <div class="ghost" id="ghost" aria-hidden="true"><img alt=""><img alt=""></div>
       <img class="halo halo-ad" src="assets/speck.png" alt="" aria-hidden="true">
       <img class="halo halo-dir" src="assets/speck-light.png" alt="" aria-hidden="true">
       <canvas class="gravity" id="gravity" aria-hidden="true"></canvas>
@@ -186,6 +188,7 @@
             <span class="contact-mark" id="contactMark" aria-hidden="true"></span>
           </div>
           <p class="contact-bio">I grew up a religious boy in the South, got converted by the pagans when I was telling them about our savior in India. I sold my phone number to buy cigarettes when I was touring in an emo band. I spent two weeks contemplating the absurdity of life with Werner Herzog. Currently I'm a NYC-based freelance creative director and filmmaker.</p>
+          <p class="contact-bio contact-avail">Available for freelance creative and directing projects.</p>
           <div class="contact-links">
             <a href="mailto:drew@drewvaughan.com">drew@drewvaughan.com</a>
             <a href="https://www.instagram.com/rattlesnake_bolo/" target="_blank" rel="noopener">@rattlesnake_bolo</a>
@@ -224,6 +227,13 @@
       <div class="lightbox-body" id="lbBody"></div>
     </div>
   </div>
+
+  <!-- Vercel Web Analytics (plain-HTML variant — no npm/build needed).
+       Only loads on the Vercel deployment; a no-op locally. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 
   <script src="app.js"></script>
 </body>

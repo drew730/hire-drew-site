@@ -33,19 +33,25 @@
   var WORKS = [
     { mode: 'ad', title: 'Judgement Day', brand: 'Luma AI Dream Brief',
       videos: ['https://vimeo.com/1177881934?fl=pl&fe=sh'],
+      thumb: 'assets/thumbs/judgement-day.webp', thumbMs: 8640,
       copy: 'Submission for the Luma AI Dream Brief competition. Based off a script I wrote that, for all the right reasons, died in the presentation.' },
     { mode: 'ad', title: 'You Don’t Need…', brand: 'Microsoft Copilot',
-      videos: ['https://vimeo.com/1025263470/b714c26ba6?fl=pl&fe=sh'] },
+      videos: ['https://vimeo.com/1025263470/b714c26ba6?fl=pl&fe=sh'],
+      thumb: 'assets/thumbs/you-dont-need.webp', thumbMs: 4880 },
     { mode: 'ad', title: 'Live Free', brand: 'Sonic',
-      videos: ['https://vimeo.com/982126615/a1dca0a2e9?fl=pl&fe=sh'] },
+      videos: ['https://vimeo.com/982126615/a1dca0a2e9?fl=pl&fe=sh'],
+      thumb: 'assets/thumbs/live-free.webp', thumbMs: 6080 },
     { mode: 'ad', title: 'Spend Your Life Living', brand: 'Northwestern Mutual',
       videos: ['https://vimeo.com/410285664?fl=pl&fe=sh',
                'https://vimeo.com/410285190?fl=pl&fe=sh',
-               'https://vimeo.com/410284715?fl=pl&fe=sh'] },
+               'https://vimeo.com/410284715?fl=pl&fe=sh'],
+      thumb: 'assets/thumbs/spend-your-life-living.webp', thumbMs: 9520 },
     { mode: 'ad', title: 'Seize Glory', brand: 'Call of Duty',
-      videos: ['https://vimeo.com/175483537?fl=pl&fe=sh'] },
+      videos: ['https://vimeo.com/175483537?fl=pl&fe=sh'],
+      thumb: 'assets/thumbs/seize-glory.webp', thumbMs: 9200 },
     { mode: 'ad', title: 'Chateau JJ', brand: 'Jimmy John’s',
       videos: ['https://vimeo.com/700975384?fl=pl&fe=sh'],
+      thumb: 'assets/thumbs/chateau-jj.webp', thumbMs: 6960,
       photos: ['assets/jj/jjs0300_HollyCowart.gif',
                'assets/jj/jjs0201_HollyCowart.webp',
                'assets/jj/jjs0202_HollyCowart.webp',
@@ -61,44 +67,57 @@
                'assets/jj/Alts_AS0A7528.webp',
                'assets/jj/Alts_AS0A7568.webp'] },
     { mode: 'ad', title: 'Pay Better', brand: 'Afterpay',
+      thumb: 'assets/thumbs/pay-better.webp', thumbMs: 6240,
       videos: ['https://vimeo.com/795721838?fl=pl&fe=sh',
                'https://vimeo.com/795724223?fl=pl&fe=sh',
                'https://vimeo.com/795724304?fl=pl&fe=sh',
                'https://vimeo.com/795724320?fl=pl&fe=sh',
                'https://vimeo.com/795724243?fl=pl&fe=sh'] },
     { mode: 'ad', title: 'How It’s Done', brand: 'Coors Banquet',
+      thumb: 'assets/thumbs/how-its-done.webp', thumbMs: 6160,
       videos: ['https://vimeo.com/175486434?fl=pl&fe=sh',
                'https://vimeo.com/292845912?fl=pl&fe=sh',
                'https://vimeo.com/292845907?fl=pl&fe=sh',
                'https://vimeo.com/292847432?fl=pl&fe=sh',
                'https://vimeo.com/292845905?fl=pl&fe=sh'] },
     { mode: 'ad', title: 'COD Time', brand: 'Call of Duty',
+      thumb: 'assets/thumbs/cod-time.webp', thumbMs: 5520,
       videos: ['https://vimeo.com/143549520?fl=pl&fe=sh',
                'https://vimeo.com/143549652?fl=pl&fe=sh',
                'https://vimeo.com/143549651?fl=pl&fe=sh',
                'https://vimeo.com/143549653?fl=pl&fe=sh',
                'https://vimeo.com/143208067?fl=pl&fe=sh'] },
 
-    { mode: 'dir', title: 'Proof Of Concept 1', brand: 'Nike Running Spec',
-      videos: ['https://vimeo.com/1176420506?share=copy'] },
     { mode: 'dir', title: 'Advice | Woman', brand: 'Experimental Short',
-      videos: ['https://vimeo.com/1075509214?share=copy'] },
+      videos: ['https://vimeo.com/1075509214?share=copy'],
+      thumb: 'assets/thumbs/advice-woman.webp', thumbMs: 5760 },
+    { mode: 'dir', title: 'Proof Of Concept 1', brand: 'Nike Running Spec',
+      videos: ['https://vimeo.com/1176420506?share=copy'],
+      thumb: 'assets/thumbs/proof-of-concept-1.webp', thumbMs: 5280 },
     { mode: 'dir', title: 'Advice | Elmo', brand: 'Experimental Short',
-      videos: ['https://vimeo.com/1077281305?share=copy'] },
+      videos: ['https://vimeo.com/1077281305?share=copy'],
+      thumb: 'assets/thumbs/advice-elmo.webp', thumbMs: 6160 },
     { mode: 'dir', title: 'Climb Higher', brand: 'Branded Docu-Series',
-      videos: ['https://vimeo.com/915746938?share=copy'] },
+      videos: ['https://vimeo.com/915746938?share=copy'],
+      thumb: 'assets/thumbs/climb-higher.webp', thumbMs: 9120 },
     { mode: 'dir', title: 'Fear The Deep', brand: 'Seattle Kraken · Regional Emmy Winner',
-      videos: ['https://vimeo.com/609952468?share=copy'] },
+      videos: ['https://vimeo.com/609952468?share=copy'],
+      thumb: 'assets/thumbs/fear-the-deep.webp', thumbMs: 6320 },
     { mode: 'dir', title: 'From Ground to Glass', brand: 'High Desert Cactus Vodka',
-      videos: ['https://vimeo.com/612982942?share=copy'] },
+      videos: ['https://vimeo.com/612982942?share=copy'],
+      thumb: 'assets/thumbs/from-ground-to-glass.webp', thumbMs: 7360 },
     { mode: 'dir', title: 'Cured', brand: 'Slate Cycle 1 Film',
-      videos: ['https://vimeo.com/1150166220?share=copy'] },
+      videos: ['https://vimeo.com/1150166220?share=copy'],
+      thumb: 'assets/thumbs/cured.webp', thumbMs: 8880 },
     { mode: 'dir', title: 'Don’t Let This Love Go to Waste', brand: 'Music Video · Documentary',
-      videos: ['https://vimeo.com/529048431?share=copy'] },
+      videos: ['https://vimeo.com/529048431?share=copy'],
+      thumb: 'assets/thumbs/dont-let-this-love-go-to-waste.webp', thumbMs: 6560 },
     { mode: 'dir', title: 'Elvis', brand: 'Beats by Dre Spec',
-      videos: ['https://vimeo.com/373919041?share=copy'] },
+      videos: ['https://vimeo.com/373919041?share=copy'],
+      thumb: 'assets/thumbs/elvis.webp', thumbMs: 6960 },
     { mode: 'dir', title: 'Dawes | Things Happen', brand: 'Music Video',
-      videos: ['https://vimeo.com/142750236?share=copy'] }
+      videos: ['https://vimeo.com/142750236?share=copy'],
+      thumb: 'assets/thumbs/dawes-things-happen.webp', thumbMs: 8560 }
   ];
 
   // per-project centre glyph (runes / sigils) — index into current mode's works
@@ -471,6 +490,8 @@
     if (entered) {
       try { history.replaceState(null, '', hashFor(w)); } catch (e) {}
     }
+
+    scheduleThumbs();
   }
 
   function pad(n) { return String(n).length < 2 ? '0' + n : String(n); }
@@ -564,6 +585,47 @@
       markD.style.transform = 'translate(' + (dx * 30) + 'px,' + (dy * 30) + 'px)';
     });
     hero.addEventListener('pointerleave', function () { markD.style.transform = ''; });
+  }
+
+  /* ============================================================
+     Ghost thumbnails — the active project's footage surfaces as a
+     faint apparition behind the starfield, plays through twice,
+     then fades away (`thumbMs` = one loop's duration). Spinning to
+     another project crossfades; revisiting a project replays it.
+     ============================================================ */
+  var ghostHideT = null, ghostBust = 0;
+  function setGhost(w) {
+    var box = els.ghost;
+    if (!box) return;
+    var src = (w && w.thumb) || null;
+    clearTimeout(ghostHideT);
+    var imgs = box.querySelectorAll('img');
+    if (!src) {
+      imgs[0].classList.remove('on'); imgs[1].classList.remove('on');
+      box.__src = null;
+      return;
+    }
+    if (box.__src === src && box.__live) return;   // already playing this one
+    box.__src = src;
+    box.__live = true;
+    var cur = box.__cur || 0, nxt = 1 - cur;
+    imgs[nxt].src = src + '?r=' + (ghostBust++);   // bust so the two-loop play restarts on revisit
+    imgs[nxt].classList.add('on');
+    imgs[cur].classList.remove('on');
+    box.__cur = nxt;
+    if (w.thumbMs) {
+      ghostHideT = setTimeout(function () {
+        imgs[nxt].classList.remove('on');
+        box.__live = false;
+      }, w.thumbMs * 2 + 1400);   // two plays, counted past the fade-in
+    }
+  }
+
+  // debounced so a fast spin doesn't thrash loads — applies once the wheel settles
+  var thumbT = null;
+  function scheduleThumbs() {
+    clearTimeout(thumbT);
+    thumbT = setTimeout(function () { setGhost(currentWorks()[active()]); }, 160);
   }
 
   /* ============================================================
@@ -1029,6 +1091,7 @@
     els.ccClose     = document.getElementById('ccClose');
     els.splash      = document.getElementById('splash');
     els.splashGrain = document.getElementById('splashGrain');
+    els.ghost       = document.getElementById('ghost');
 
     els.cornerMark.appendChild(buildCornerMark());
     document.getElementById('contactMark').appendChild(buildCornerMark());
