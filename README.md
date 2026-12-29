@@ -55,3 +55,15 @@ All work lives in the `WORKS` array in `app.js`. Each entry:
 - Vimeo players load from `player.vimeo.com` (needs network; unlisted videos embed via their hash).
 - The index label counts per-mode (`NN / NN`); the dial re-spaces its arms to any number of works.
 - The phone bezel/notch/home-indicator from the reference are preview-only and intentionally omitted.
+
+## After editing the work list
+
+The site has no build step, but the search-facing layer is generated. After changing the
+`WORKS` array in `app.js`, run:
+
+```bash
+node tools/build.js
+```
+
+It regenerates the SEO blocks in `index.html`, the per-project pages in `/work`
+(served at `/work/<slug>`), `sitemap.xml` and `llms.txt`. See `HANDOFF.md` for details.

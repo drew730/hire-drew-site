@@ -1,0 +1,5 @@
+# hiredrew.com — everyone is welcome, search engines and AI assistants alike.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.hiredrew.com/sitemap.xml

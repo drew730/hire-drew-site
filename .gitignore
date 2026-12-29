@@ -1,4 +1,9 @@
 .DS_Store
 .vercel
+.claude
 node_modules
 *.log
+
+# stray nested repos that live in this folder but are not part of the site
+/hire drew/
+/portfolio/

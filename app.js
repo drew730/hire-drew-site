@@ -29,59 +29,60 @@
   /* ---- work data ----
      Advertising = real projects. Each project holds one or more Vimeo share URLs
      (played in the lightbox), optional copy, and optional photos.
-     Directing = placeholders until real links are supplied. */
+     After editing this list run `node tools/build.js` — it regenerates the
+     per-project pages (/work/<slug>), sitemap.xml, llms.txt and the SEO blocks. */
   var WORKS = [
     { mode: 'ad', title: 'Judgement Day', brand: 'Luma AI Dream Brief',
       videos: ['https://vimeo.com/1177881934?fl=pl&fe=sh'],
-      thumb: 'assets/thumbs/judgement-day.webp', thumbMs: 8640,
+      thumb: '/assets/thumbs/judgement-day.webp', thumbMs: 8640,
       copy: 'Submission for the Luma AI Dream Brief competition. Based off a script I wrote that, for all the right reasons, died in the presentation.' },
     { mode: 'ad', title: 'You Don’t Need…', brand: 'Microsoft Copilot',
       videos: ['https://vimeo.com/1025263470/b714c26ba6?fl=pl&fe=sh'],
-      thumb: 'assets/thumbs/you-dont-need.webp', thumbMs: 4880 },
+      thumb: '/assets/thumbs/you-dont-need.webp', thumbMs: 4880 },
     { mode: 'ad', title: 'Live Free', brand: 'Sonic',
       videos: ['https://vimeo.com/982126615/a1dca0a2e9?fl=pl&fe=sh'],
-      thumb: 'assets/thumbs/live-free.webp', thumbMs: 6080 },
+      thumb: '/assets/thumbs/live-free.webp', thumbMs: 6080 },
     { mode: 'ad', title: 'Spend Your Life Living', brand: 'Northwestern Mutual',
       videos: ['https://vimeo.com/410285664?fl=pl&fe=sh',
                'https://vimeo.com/410285190?fl=pl&fe=sh',
                'https://vimeo.com/410284715?fl=pl&fe=sh'],
-      thumb: 'assets/thumbs/spend-your-life-living.webp', thumbMs: 9520 },
+      thumb: '/assets/thumbs/spend-your-life-living.webp', thumbMs: 9520 },
     { mode: 'ad', title: 'Seize Glory', brand: 'Call of Duty',
       videos: ['https://vimeo.com/175483537?fl=pl&fe=sh'],
-      thumb: 'assets/thumbs/seize-glory.webp', thumbMs: 9200 },
+      thumb: '/assets/thumbs/seize-glory.webp', thumbMs: 9200 },
     { mode: 'ad', title: 'Chateau JJ', brand: 'Jimmy John’s',
       videos: ['https://vimeo.com/700975384?fl=pl&fe=sh'],
-      thumb: 'assets/thumbs/chateau-jj.webp', thumbMs: 6960,
-      photos: ['assets/jj/jjs0300_HollyCowart.gif',
-               'assets/jj/jjs0201_HollyCowart.webp',
-               'assets/jj/jjs0202_HollyCowart.webp',
-               'assets/jj/jjs0203X_HollyCowart.webp',
-               'assets/jj/jjs0204_HollyCowart.webp',
-               'assets/jj/jjs0207_HollyCowart.webp',
-               'assets/jj/jjs0209_HollyCowart.webp',
-               'assets/jj/jjs0211_HollyCowart.webp',
-               'assets/jj/ChateauJeJe_MATCHES.webp',
-               'assets/jj/AS0A1304.webp',
-               'assets/jj/AS0A2811.webp',
-               'assets/jj/Alts_AS0A1629.webp',
-               'assets/jj/Alts_AS0A7528.webp',
-               'assets/jj/Alts_AS0A7568.webp'] },
+      thumb: '/assets/thumbs/chateau-jj.webp', thumbMs: 6960,
+      photos: ['/assets/jj/jjs0300_HollyCowart.gif',
+               '/assets/jj/jjs0201_HollyCowart.webp',
+               '/assets/jj/jjs0202_HollyCowart.webp',
+               '/assets/jj/jjs0203X_HollyCowart.webp',
+               '/assets/jj/jjs0204_HollyCowart.webp',
+               '/assets/jj/jjs0207_HollyCowart.webp',
+               '/assets/jj/jjs0209_HollyCowart.webp',
+               '/assets/jj/jjs0211_HollyCowart.webp',
+               '/assets/jj/ChateauJeJe_MATCHES.webp',
+               '/assets/jj/AS0A1304.webp',
+               '/assets/jj/AS0A2811.webp',
+               '/assets/jj/Alts_AS0A1629.webp',
+               '/assets/jj/Alts_AS0A7528.webp',
+               '/assets/jj/Alts_AS0A7568.webp'] },
     { mode: 'ad', title: 'Pay Better', brand: 'Afterpay',
-      thumb: 'assets/thumbs/pay-better.webp', thumbMs: 6240,
+      thumb: '/assets/thumbs/pay-better.webp', thumbMs: 6240,
       videos: ['https://vimeo.com/795721838?fl=pl&fe=sh',
                'https://vimeo.com/795724223?fl=pl&fe=sh',
                'https://vimeo.com/795724304?fl=pl&fe=sh',
                'https://vimeo.com/795724320?fl=pl&fe=sh',
                'https://vimeo.com/795724243?fl=pl&fe=sh'] },
     { mode: 'ad', title: 'How It’s Done', brand: 'Coors Banquet',
-      thumb: 'assets/thumbs/how-its-done.webp', thumbMs: 6160,
+      thumb: '/assets/thumbs/how-its-done.webp', thumbMs: 6160,
       videos: ['https://vimeo.com/175486434?fl=pl&fe=sh',
                'https://vimeo.com/292845912?fl=pl&fe=sh',
                'https://vimeo.com/292845907?fl=pl&fe=sh',
                'https://vimeo.com/292847432?fl=pl&fe=sh',
                'https://vimeo.com/292845905?fl=pl&fe=sh'] },
     { mode: 'ad', title: 'COD Time', brand: 'Call of Duty',
-      thumb: 'assets/thumbs/cod-time.webp', thumbMs: 5520,
+      thumb: '/assets/thumbs/cod-time.webp', thumbMs: 5520,
       videos: ['https://vimeo.com/143549520?fl=pl&fe=sh',
                'https://vimeo.com/143549652?fl=pl&fe=sh',
                'https://vimeo.com/143549651?fl=pl&fe=sh',
@@ -90,34 +91,34 @@
 
     { mode: 'dir', title: 'Advice | Woman', brand: 'Experimental Short',
       videos: ['https://vimeo.com/1075509214?share=copy'],
-      thumb: 'assets/thumbs/advice-woman.webp', thumbMs: 5760 },
+      thumb: '/assets/thumbs/advice-woman.webp', thumbMs: 5760 },
     { mode: 'dir', title: 'Proof Of Concept 1', brand: 'Nike Running Spec',
       videos: ['https://vimeo.com/1176420506?share=copy'],
-      thumb: 'assets/thumbs/proof-of-concept-1.webp', thumbMs: 5280 },
+      thumb: '/assets/thumbs/proof-of-concept-1.webp', thumbMs: 5280 },
     { mode: 'dir', title: 'Advice | Elmo', brand: 'Experimental Short',
       videos: ['https://vimeo.com/1077281305?share=copy'],
-      thumb: 'assets/thumbs/advice-elmo.webp', thumbMs: 6160 },
+      thumb: '/assets/thumbs/advice-elmo.webp', thumbMs: 6160 },
     { mode: 'dir', title: 'Climb Higher', brand: 'Branded Docu-Series',
       videos: ['https://vimeo.com/915746938?share=copy'],
-      thumb: 'assets/thumbs/climb-higher.webp', thumbMs: 9120 },
+      thumb: '/assets/thumbs/climb-higher.webp', thumbMs: 9120 },
     { mode: 'dir', title: 'Fear The Deep', brand: 'Seattle Kraken · Regional Emmy Winner',
       videos: ['https://vimeo.com/609952468?share=copy'],
-      thumb: 'assets/thumbs/fear-the-deep.webp', thumbMs: 6320 },
+      thumb: '/assets/thumbs/fear-the-deep.webp', thumbMs: 6320 },
     { mode: 'dir', title: 'From Ground to Glass', brand: 'High Desert Cactus Vodka',
       videos: ['https://vimeo.com/612982942?share=copy'],
-      thumb: 'assets/thumbs/from-ground-to-glass.webp', thumbMs: 7360 },
+      thumb: '/assets/thumbs/from-ground-to-glass.webp', thumbMs: 7360 },
     { mode: 'dir', title: 'Cured', brand: 'Slate Cycle 1 Film',
       videos: ['https://vimeo.com/1150166220?share=copy'],
-      thumb: 'assets/thumbs/cured.webp', thumbMs: 8880 },
+      thumb: '/assets/thumbs/cured.webp', thumbMs: 8880 },
     { mode: 'dir', title: 'Don’t Let This Love Go to Waste', brand: 'Music Video · Documentary',
       videos: ['https://vimeo.com/529048431?share=copy'],
-      thumb: 'assets/thumbs/dont-let-this-love-go-to-waste.webp', thumbMs: 6560 },
+      thumb: '/assets/thumbs/dont-let-this-love-go-to-waste.webp', thumbMs: 6560 },
     { mode: 'dir', title: 'Elvis', brand: 'Beats by Dre Spec',
       videos: ['https://vimeo.com/373919041?share=copy'],
-      thumb: 'assets/thumbs/elvis.webp', thumbMs: 6960 },
+      thumb: '/assets/thumbs/elvis.webp', thumbMs: 6960 },
     { mode: 'dir', title: 'Dawes | Things Happen', brand: 'Music Video',
       videos: ['https://vimeo.com/142750236?share=copy'],
-      thumb: 'assets/thumbs/dawes-things-happen.webp', thumbMs: 8560 }
+      thumb: '/assets/thumbs/dawes-things-happen.webp', thumbMs: 8560 }
   ];
 
   // per-project centre glyph (runes / sigils) — index into current mode's works
@@ -128,9 +129,9 @@
     try {
       var u = new URL(url);
       var parts = u.pathname.split('/').filter(Boolean);
-      var e = 'https://player.vimeo.com/video/' + parts[0];
-      if (parts[1]) e += '?h=' + parts[1];
-      return e;
+      var e = 'https://player.vimeo.com/video/' + parts[0] + '?';
+      if (parts[1]) e += 'h=' + parts[1] + '&';
+      return e + 'dnt=1&title=0&byline=0&portrait=0&color=B5892E';
     } catch (err) { return url; }
   }
 
@@ -140,16 +141,33 @@
   };
 
   /* ---- state ---- */
-  var state = { idx: 0, mode: 'ad' };
+  var state = { idx: 0, mode: 'ad', view: 'wheel' };   // view: 'wheel' | 'galaxy'
   var entered = false;   // true once a side is chosen (or a deep link resolved) — gates hash writes
 
-  /* ---- deep links: #/advertising/judgement-day, #/directing/fear-the-deep ---- */
+  /* ---- deep links: every project has a real URL, /work/<slug>, backed by a static
+     page generated by tools/build.js (so it is indexable and unfurls with its own
+     title + poster). Old hash links (#/advertising/<slug>) still resolve. ---- */
   function slug(s) {
     return s.toLowerCase().replace(/[’'…]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
   function hashFor(w) {
     return '#/' + (w.mode === 'dir' ? 'directing' : 'advertising') + '/' + slug(w.title);
   }
+  function pathFor(w) { return '/work/' + slug(w.title); }
+  function titleFor(w) { return w.title + (w.brand ? ' — ' + w.brand : '') + ' · Drew Vaughan'; }
+  function workFromPath(p) {
+    var m = /^\/work\/([a-z0-9-]+)\/?$/.exec(p || '');
+    if (!m) return null;
+    for (var i = 0; i < WORKS.length; i++) {
+      if (slug(WORKS[i].title) === m[1]) {
+        var mode = WORKS[i].mode;
+        var list = WORKS.filter(function (w) { return w.mode === mode; });
+        return { mode: mode, idx: list.indexOf(WORKS[i]), viaPath: true };
+      }
+    }
+    return null;
+  }
+  function workFromLocation() { return workFromPath(location.pathname) || workFromHash(location.hash); }
   function workFromHash(h) {
     var m = /^#\/(advertising|directing)\/([a-z0-9-]+)/.exec(h || '');
     if (!m) return null;
@@ -165,7 +183,13 @@
   function count() { return currentWorks().length; }
   function active() { var N = count(); return ((state.idx % N) + N) % N; }
   function step(d) { state.idx += d; render(); }
-  function setMode(m) { if (state.mode !== m) { state.mode = m; state.idx = 0; rebuildMarks(); render(); } }
+  function setMode(m) {
+    if (state.mode !== m) {
+      state.mode = m; state.idx = 0;
+      rebuildMarks(); render();
+      if (state.view === 'galaxy') buildGalaxy();   // re-chart the cosmos for the new body of work
+    }
+  }
   function select(i) {
     var N = count(), a = active(), d = ((i - a) % N + N) % N;
     if (d > N / 2) d -= N;
@@ -475,7 +499,7 @@
     els.title.textContent = w.title;
     els.meta.textContent = w.brand || (w.kind ? w.kind + '  ·  ' + w.year + '  ·  ' + w.role : '');
     els.index.textContent = pad(a + 1) + ' / ' + pad(N);
-    els.viewProject.href = (w.videos && w.videos[0]) || w.url || 'https://www.hiredrew.com';
+    els.viewProject.href = pathFor(w);
     if (changed && els.activeWrap) {   // re-run the slide-up on every project change
       els.activeWrap.classList.remove('swap-in');
       void els.activeWrap.offsetWidth;
@@ -488,13 +512,18 @@
 
     // deep link — the URL always names the active project (shareable)
     if (entered) {
-      try { history.replaceState(null, '', hashFor(w)); } catch (e) {}
+      var p = pathFor(w);
+      if (location.pathname !== p || location.hash) {
+        try { history.replaceState(null, '', p); } catch (e) {}
+      }
+      document.title = titleFor(w);
     }
 
     scheduleThumbs();
   }
 
   function pad(n) { return String(n).length < 2 ? '0' + n : String(n); }
+
 
   /* ============================================================
      Interaction binding — wheel / drag / keys  (port of bind)
@@ -562,6 +591,9 @@
     if (!keyBound) {
       keyBound = true;
       window.addEventListener('keydown', function (e) {
+        if (els.lightbox && !els.lightbox.hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+          e.preventDefault(); lightboxStep(e.key === 'ArrowRight' ? 1 : -1); return;
+        }
         if (overlayBusy()) return;   // don't spin the wheel behind splash/lightbox/contact
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); step(1); }
         else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
@@ -570,6 +602,380 @@
         }
       });
     }
+  }
+
+  /* ============================================================
+     The Galaxy — every project of the current mode in orbit at
+     once around a gold sun. Click a body = same lightbox.
+     ============================================================ */
+  var RINGS = [
+    { cls: 'orbit-1', dur: 210, cap: 3, rev: false },
+    { cls: 'orbit-2', dur: 300, cap: 3, rev: true  },
+    { cls: 'orbit-3', dur: 390, cap: 6, rev: false }
+  ];
+  var PSIZES = [0.135, 0.105, 0.12, 0.11, 0.125, 0.1, 0.115, 0.108, 0.122, 0.112];
+
+  function isEmmy(w) { return /emmy/i.test(w.brand || ''); }
+
+  // brand line with the Emmy gilded gold
+  function fillBrand(el, b) {
+    el.innerHTML = '';
+    if (/emmy/i.test(b)) {
+      var parts = b.split('·');
+      el.appendChild(document.createTextNode(parts[0].trim() + ' '));
+      var em = document.createElement('span');
+      em.className = 'emmy';
+      em.textContent = '✦ ' + (parts[1] || '').trim();
+      el.appendChild(em);
+    } else {
+      el.textContent = b;
+    }
+  }
+
+  function buildPlanet(w, i, dur) {
+    var p = document.createElement('button');
+    p.type = 'button';
+    p.className = 'planet' + (isEmmy(w) ? ' emmy' : '');
+    p.style.setProperty('--dur', dur + 's');
+    p.style.setProperty('--ps', (PSIZES[i % PSIZES.length] * (isEmmy(w) ? 1.2 : 1)).toFixed(3));
+    p.style.setProperty('--i', i);
+    p.setAttribute('aria-label', w.title + (w.brand ? ' — ' + w.brand : ''));
+
+    var body = document.createElement('span');
+    body.className = 'planet-body';
+    if (w.thumb) {
+      var img = document.createElement('img');
+      img.src = w.thumb.replace('/thumbs/', '/thumbs/sm/');
+      img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.width = 200; img.height = 200;
+      body.appendChild(img);
+    }
+    p.appendChild(body);
+
+    var label = document.createElement('span');
+    label.className = 'planet-label';
+    var lg = document.createElement('span');
+    lg.className = 'lglyph';
+    lg.textContent = w.glyph || GLYPHS[i % GLYPHS.length];
+    label.appendChild(lg);
+    label.appendChild(document.createTextNode(w.title));
+    if (isEmmy(w)) {
+      var st = document.createElement('span');
+      st.className = 'lstar';
+      st.textContent = '✦';
+      label.appendChild(st);
+    }
+    p.appendChild(label);
+
+    function focusCore() {
+      if (!els.galaxyCore) return;
+      els.coreTitle.textContent = w.title;
+      fillBrand(els.coreBrand, w.brand || '');
+      els.galaxyCore.classList.add('focus');
+    }
+    function blurCore() { if (els.galaxyCore) els.galaxyCore.classList.remove('focus'); }
+    p.addEventListener('mouseenter', focusCore);
+    p.addEventListener('mouseleave', blurCore);
+    p.addEventListener('focus', focusCore);
+    p.addEventListener('blur', blurCore);
+    p.addEventListener('click', function () {
+      select(i);                                  // keep the wheel + deep link in step
+      openProject(currentWorks()[active()]);
+    });
+    return p;
+  }
+
+  function buildGalaxy() {
+    var box = els.galaxy;
+    if (!box) return;
+    box.innerHTML = '';
+    box.classList.remove('dealt');
+    var works = currentWorks();
+
+    // the sky goes in first so the machine is drawn on top of it
+    var fxCanvas = document.createElement('canvas');
+    fxCanvas.className = 'cosmos-fx';
+    fxCanvas.setAttribute('aria-hidden', 'true');
+    box.appendChild(fxCanvas);
+
+    var orrery = document.createElement('div');
+    orrery.className = 'orrery';
+
+    // distribute the bodies across the rings, inner → outer
+    var placed = 0;
+    RINGS.forEach(function (ring, ri) {
+      if (placed >= works.length) return;
+      var take = Math.min(ring.cap, works.length - placed);
+      if (ri === RINGS.length - 1) take = works.length - placed;   // outer ring absorbs overflow
+      var orbit = document.createElement('div');
+      orbit.className = 'orbit ' + ring.cls + (ring.rev ? ' rev' : '');
+      orbit.style.setProperty('--dur', ring.dur + 's');
+      var startA = 15 + ri * 47;                                   // stagger each ring's first body
+      for (var k = 0; k < take; k++) {
+        var i = placed + k;
+        var a = ((startA + (k / take) * 360) * Math.PI) / 180;
+        var anchor = document.createElement('div');
+        anchor.className = 'planet-anchor';
+        anchor.style.left = (50 + 50 * Math.cos(a)).toFixed(3) + '%';
+        anchor.style.top = (50 + 50 * Math.sin(a)).toFixed(3) + '%';
+        anchor.appendChild(buildPlanet(works[i], i, ring.dur));
+        orbit.appendChild(anchor);
+      }
+      orrery.appendChild(orbit);
+      placed += take;
+    });
+
+    // the sun at the centre — swaps to the hovered project's title
+    var core = document.createElement('div');
+    core.className = 'galaxy-core';
+    var idle = document.createElement('div');
+    idle.className = 'core-idle';
+    var sun = document.createElement('div');
+    sun.className = 'core-sun';
+    sun.appendChild(buildCornerMark());
+    var word = document.createElement('div');
+    word.className = 'core-word';
+    word.textContent = 'ASTRARIVM';
+    idle.appendChild(sun); idle.appendChild(word);
+    var focus = document.createElement('div');
+    focus.className = 'core-focus';
+    var ct = document.createElement('div'); ct.className = 'core-title';
+    var cb = document.createElement('div'); cb.className = 'core-brand';
+    focus.appendChild(ct); focus.appendChild(cb);
+    core.appendChild(idle); core.appendChild(focus);
+    orrery.appendChild(core);
+    els.galaxyCore = core; els.coreTitle = ct; els.coreBrand = cb;
+
+    box.appendChild(orrery);
+    // restart the bloom-in stagger
+    void box.offsetWidth;
+    box.classList.add('dealt');
+
+    startCosmosFx(fxCanvas, orrery);
+  }
+
+  /* ============================================================
+     COSMOS FX — the cosmographia has weather. Comets streak
+     through every so often; black holes tear open at random,
+     drink the grain, drag the nearby bodies off their orbits,
+     and evaporate. Desktop only; still under reduced motion.
+     ============================================================ */
+  var cosmosRAF = null;
+
+  function startCosmosFx(canvas, orrery) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 760px)').matches) return;
+    if (cosmosRAF) { cancelAnimationFrame(cosmosRAF); cosmosRAF = null; }
+
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var GOLD = '181,137,46';
+    var W = 0, H = 0;
+    var parts = [];                     // shared grain: comet tails + infall
+    var comet = null, hole = null;
+    var t0 = performance.now();
+    var nextComet = t0 + 2500 + Math.random() * 4000;   // first comet arrives early
+    var nextHole = t0 + 8000 + Math.random() * 8000;
+    var last = t0;
+
+    function measure() {
+      if (!canvas.parentNode) return;
+      var r = canvas.parentNode.getBoundingClientRect();
+      W = r.width; H = r.height;
+      if (!W || !H) return;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function onResize() { if (canvas.isConnected) measure(); }
+    measure();
+    window.addEventListener('resize', onResize);
+
+    function grainCol() { return document.body.getAttribute('data-mode') === 'dir' ? '231,231,231' : '26,26,26'; }
+
+    function spawnComet() {
+      var side = Math.floor(Math.random() * 4), x, y;
+      if (side === 0) { x = -40; y = Math.random() * H; }
+      else if (side === 1) { x = W + 40; y = Math.random() * H; }
+      else if (side === 2) { x = Math.random() * W; y = -40; }
+      else { x = Math.random() * W; y = H + 40; }
+      var tx = W * (0.25 + Math.random() * 0.5), ty = H * (0.25 + Math.random() * 0.5);
+      var a = Math.atan2(ty - y, tx - x) + (Math.random() - 0.5) * 0.5;
+      var sp = 0.45 + Math.random() * 0.35;                       // px per ms
+      comet = { x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                curve: (Math.random() - 0.5) * 0.0011 };
+    }
+
+    function spawnHole() {
+      var or = orrery.getBoundingClientRect(), gr = canvas.parentNode.getBoundingClientRect();
+      var cx = or.left - gr.left + or.width / 2, cy = or.top - gr.top + or.height / 2;
+      var ang = Math.random() * Math.PI * 2;
+      var rad = or.width * (0.14 + Math.random() * 0.3);
+      hole = { x: cx + Math.cos(ang) * rad, y: cy + Math.sin(ang) * rad,
+               r: 20 + Math.random() * 16, born: performance.now(),
+               life: 5200 + Math.random() * 2600,
+               spin: Math.random() < 0.5 ? 1 : -1 };
+    }
+
+    function holeEnv(t) {   // swells in over .8s, evaporates over the last second
+      return Math.max(0, Math.min(t / 800, 1, (hole.life - t) / 1000));
+    }
+
+    // the hole's gravity, applied to the anchors in their rotating frames
+    var pulling = false;
+    function pullPlanets(now) {
+      if (!hole && !pulling) return;                 // calm sky — nothing to measure
+      pulling = false;
+      var anchors = orrery.querySelectorAll('.planet-anchor');
+      var gr = canvas.parentNode.getBoundingClientRect();
+      var e = hole ? holeEnv(now - hole.born) : 0;
+      for (var i = 0; i < anchors.length; i++) {
+        var an = anchors[i];
+        if (!an.__pull) an.__pull = { x: 0, y: 0 };
+        var tx = 0, ty = 0;
+        if (hole && e > 0) {
+          var body = an.firstChild && an.firstChild.querySelector('.planet-body');
+          if (body) {
+            var br = body.getBoundingClientRect();
+            var px = br.left - gr.left + br.width / 2, py = br.top - gr.top + br.height / 2;
+            var dx = hole.x - px, dy = hole.y - py;
+            var d = Math.max(50, Math.sqrt(dx * dx + dy * dy));
+            var f = Math.min(30, 140000 * e / (d * d));
+            // screen-space pull rotated into the orbit's turning frame
+            var th = 0, mv = getComputedStyle(an.parentNode).transform.match(/matrix\(([^)]+)\)/);
+            if (mv) { var v = mv[1].split(','); th = Math.atan2(+v[1], +v[0]); }
+            var ux = dx / d, uy = dy / d;
+            tx = (ux * Math.cos(th) + uy * Math.sin(th)) * f;
+            ty = (-ux * Math.sin(th) + uy * Math.cos(th)) * f;
+          }
+        }
+        var pl = an.__pull;
+        pl.x += (tx - pl.x) * 0.12;
+        pl.y += (ty - pl.y) * 0.12;
+        if (Math.abs(pl.x) < 0.05 && Math.abs(pl.y) < 0.05 && !hole) {
+          if (an.style.transform) an.style.transform = '';
+        } else {
+          pulling = true;
+          an.style.transform = 'translate(' + pl.x.toFixed(2) + 'px,' + pl.y.toFixed(2) + 'px)';
+        }
+      }
+    }
+
+    function frame(now) {
+      if (!canvas.isConnected) {                                // rebuilt — this sky is done
+        window.removeEventListener('resize', onResize);
+        cosmosRAF = null;
+        return;
+      }
+      cosmosRAF = requestAnimationFrame(frame);
+      var dt = Math.min(50, now - last);
+      last = now;
+      if (document.hidden || els.galaxy.hidden || overlayBusy()) {
+        nextComet += dt; nextHole += dt;                        // the sky waits for its audience
+        if (hole) hole.born += dt;
+        return;
+      }
+      if (Math.abs(canvas.parentNode.getBoundingClientRect().width - W) > 2) measure();
+      ctx.clearRect(0, 0, W, H);
+      var col = grainCol();
+
+      /* ---- comet ---- */
+      if (!comet && now > nextComet) spawnComet();
+      if (comet) {
+        var cs = Math.cos(comet.curve * dt), sn = Math.sin(comet.curve * dt);
+        var nvx = comet.vx * cs - comet.vy * sn, nvy = comet.vx * sn + comet.vy * cs;
+        comet.vx = nvx; comet.vy = nvy;
+        comet.x += comet.vx * dt; comet.y += comet.vy * dt;
+        for (var s = 0; s < 4; s++) {                           // shed a grain tail
+          parts.push({ x: comet.x + gaussian() * 2.2, y: comet.y + gaussian() * 2.2,
+                       vx: -comet.vx * 0.05 + gaussian() * 0.02, vy: -comet.vy * 0.05 + gaussian() * 0.02,
+                       r: 0.4 + Math.random() * 1.1, a: 0.5 + Math.random() * 0.35,
+                       decay: 0.955 + Math.random() * 0.03, gold: Math.random() < 0.22 });
+        }
+        ctx.fillStyle = 'rgba(' + GOLD + ',0.95)';              // hot gold head with a cross flare
+        ctx.beginPath(); ctx.arc(comet.x, comet.y, 1.9, 0, 6.2832); ctx.fill();
+        ctx.fillRect(comet.x - 6, comet.y - 0.4, 12, 0.8);
+        ctx.fillRect(comet.x - 0.4, comet.y - 6, 0.8, 12);
+        if (comet.x < -70 || comet.x > W + 70 || comet.y < -70 || comet.y > H + 70) {
+          comet = null;
+          nextComet = now + 6000 + Math.random() * 12000;
+        }
+      }
+
+      /* ---- black hole ---- */
+      if (!hole && now > nextHole) spawnHole();
+      if (hole) {
+        var t = now - hole.born;
+        if (t > hole.life) {
+          hole = null;
+          nextHole = now + 12000 + Math.random() * 16000;
+        } else {
+          var e = holeEnv(t);
+          ctx.strokeStyle = 'rgba(' + GOLD + ',' + (0.55 * e).toFixed(3) + ')';   // accretion ring
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(hole.x, hole.y, hole.r * (1 + 0.06 * Math.sin(now / 130)), 0, 6.2832); ctx.stroke();
+          ctx.strokeStyle = 'rgba(' + col + ',' + (0.2 * e).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(hole.x, hole.y, hole.r * 1.75, 0, 6.2832); ctx.stroke();
+          var g = ctx.createRadialGradient(hole.x, hole.y, 0, hole.x, hole.y, hole.r * 0.92);
+          g.addColorStop(0, 'rgba(4,3,2,' + (0.9 * e).toFixed(3) + ')');          // the void
+          g.addColorStop(1, 'rgba(4,3,2,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(hole.x, hole.y, hole.r * 0.92, 0, 6.2832); ctx.fill();
+          for (var q = Math.round(e * 7); q > 0; q--) {                           // grain falls in
+            parts.push({ hole: true, ang: Math.random() * Math.PI * 2,
+                         rad: hole.r * (1.6 + Math.random() * 1.4),
+                         angV: hole.spin * (0.003 + Math.random() * 0.004),
+                         radV: 0.02 + Math.random() * 0.03,
+                         r: 0.4 + Math.random(), a: 0.35 + Math.random() * 0.3, gold: Math.random() < 0.3 });
+          }
+        }
+      }
+
+      /* ---- grain field ---- */
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        if (p.hole) {
+          if (!hole) { parts.splice(i, 1); continue; }
+          p.rad -= p.radV * dt; p.ang += p.angV * dt;
+          if (p.rad <= hole.r * 0.2) { parts.splice(i, 1); continue; }
+          p.x = hole.x + Math.cos(p.ang) * p.rad;
+          p.y = hole.y + Math.sin(p.ang) * p.rad;
+        } else {
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.a *= Math.pow(p.decay, dt / 16.7);
+          if (p.a < 0.02) { parts.splice(i, 1); continue; }
+        }
+        ctx.fillStyle = 'rgba(' + (p.gold ? GOLD : col) + ',' + p.a.toFixed(3) + ')';
+        ctx.fillRect(p.x, p.y, p.r, p.r);
+      }
+      if (parts.length > 900) parts.splice(0, parts.length - 900);
+
+      pullPlanets(now);
+    }
+
+    // summon the weather on demand (debug / demo)
+    window.__comet = spawnComet;
+    window.__hole = spawnHole;
+
+    cosmosRAF = requestAnimationFrame(frame);
+  }
+
+  function setView(v) {
+    if (state.view === v) return;
+    state.view = v;
+    document.body.setAttribute('data-view', v);
+    var on = v === 'galaxy';
+    els.galaxy.hidden = !on;
+    els.viewWheel.classList.toggle('is-active', !on);
+    els.viewGalaxy.classList.toggle('is-active', on);
+    els.viewWheel.setAttribute('aria-selected', on ? 'false' : 'true');
+    els.viewGalaxy.setAttribute('aria-selected', on ? 'true' : 'false');
+    if (on) buildGalaxy();
+    else if (els.galaxy) els.galaxy.innerHTML = '';   // stop the hidden cosmos (loops + weather)
+    scheduleThumbs();
+    try { sessionStorage.setItem('dv-view', v); } catch (e) {}
   }
 
   /* ---- cursor parallax across the hero (desktop). Halo motion is left to the
@@ -625,7 +1031,10 @@
   var thumbT = null;
   function scheduleThumbs() {
     clearTimeout(thumbT);
-    thumbT = setTimeout(function () { setGhost(currentWorks()[active()]); }, 160);
+    if (!entered) return;                // still on the splash — don't pull footage nobody can see yet
+    thumbT = setTimeout(function () {
+      setGhost(state.view === 'galaxy' ? null : currentWorks()[active()]);
+    }, 160);
   }
 
   /* ============================================================
@@ -667,28 +1076,51 @@
       els.lbBody.appendChild(label);
       var grid = document.createElement('div');
       grid.className = 'lb-stills';
-      w.photos.forEach(function (src) {
+      w.photos.forEach(function (src, pi) {
         var img = document.createElement('img');
-        img.src = src; img.loading = 'lazy'; img.alt = w.title;
+        img.src = src; img.loading = 'lazy'; img.decoding = 'async';
+        img.alt = w.title + (w.brand ? ' — ' + w.brand : '') + ', still ' + (pi + 1);
         grid.appendChild(img);
       });
       els.lbBody.appendChild(grid);
     }
 
+    // neighbours — keep watching without going back to the wheel
+    var list = currentWorks(), N = list.length, a = active();
+    if (els.lbPrevTitle) els.lbPrevTitle.textContent = list[(a - 1 + N) % N].title;
+    if (els.lbNextTitle) els.lbNextTitle.textContent = list[(a + 1) % N].title;
+
+    if (els.lightbox.hidden) lastFocus = document.activeElement;
     els.lightbox.hidden = false;
+    els.lightbox.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     els.lbClose.focus();
     startGrain();   // waits internally until the players have real dimensions
+  }
+
+  // step to the neighbouring project without leaving the lightbox
+  function lightboxStep(d) {
+    step(d);
+    openProject(currentWorks()[active()]);
+  }
+
+  var lastFocus = null;
+  function restoreFocus() {
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) { try { lastFocus.focus(); } catch (e) {} }
+    lastFocus = null;
   }
 
   function closeLightbox() {
     els.lightbox.hidden = true;
     els.lbBody.innerHTML = '';   // stop playback
     document.body.style.overflow = '';
+    restoreFocus();
   }
 
   /* ---- contact overlay ---- */
   function openContact() {
+    if (!els.lightbox.hidden) { els.lightbox.hidden = true; els.lbBody.innerHTML = ''; }   // one overlay at a time
+    else lastFocus = document.activeElement;
     els.contact.hidden = false;
     document.body.style.overflow = 'hidden';
     els.ccClose.focus();
@@ -696,6 +1128,7 @@
   function closeContact() {
     els.contact.hidden = true;
     document.body.style.overflow = '';
+    restoreFocus();
   }
 
   // generate persistent clumped-grain particles hugging a player's edge
@@ -820,7 +1253,7 @@
 
     function frame() {
       if (!W) { measure(); requestAnimationFrame(frame); return; }
-      if (!reduce && overlayBusy()) { requestAnimationFrame(frame); return; }   // covered — skip the work
+      if (!reduce && (overlayBusy() || state.view === 'galaxy')) { requestAnimationFrame(frame); return; }   // covered / hidden — skip the work
       ctx.clearRect(0, 0, W, H);
       var dark = document.body.getAttribute('data-mode') === 'dir';
       var col = dark ? '231,231,231' : '26,26,26';
@@ -940,8 +1373,10 @@
         });
       }
       if (parts.length > 700) parts.splice(0, parts.length - 700);
+      if (!running) { running = true; requestAnimationFrame(frame); }
     }, { passive: true });
 
+    var running = false;
     function frame() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       var dark = document.body.getAttribute('data-mode') === 'dir';
@@ -955,9 +1390,9 @@
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);
         ctx.fill();
       }
-      requestAnimationFrame(frame);
+      if (parts.length) requestAnimationFrame(frame);
+      else running = false;                          // idle until the cursor moves again
     }
-    requestAnimationFrame(frame);
   }
 
   /* ============================================================
@@ -1092,17 +1527,24 @@
     els.splash      = document.getElementById('splash');
     els.splashGrain = document.getElementById('splashGrain');
     els.ghost       = document.getElementById('ghost');
+    els.galaxy      = document.getElementById('galaxy');
+    els.viewWheel   = document.getElementById('viewWheel');
+    els.viewGalaxy  = document.getElementById('viewGalaxy');
+    els.lbPrevTitle = document.getElementById('lbPrevTitle');
+    els.lbNextTitle = document.getElementById('lbNextTitle');
 
     els.cornerMark.appendChild(buildCornerMark());
     document.getElementById('contactMark').appendChild(buildCornerMark());
 
     // entry: a shared deep link goes straight to its project; otherwise the splash shows
-    var deep = workFromHash(location.hash);
+    var deep = workFromLocation();
     state.mode = deep ? deep.mode : 'ad';
     rebuildMarks();
 
     els.toggleAd.addEventListener('click', function () { setMode('ad'); });
     els.toggleDir.addEventListener('click', function () { setMode('dir'); });
+    els.viewWheel.addEventListener('click', function () { setView('wheel'); });
+    els.viewGalaxy.addEventListener('click', function () { setView('galaxy'); });
     document.getElementById('prevWork').addEventListener('click', function () { step(-1); });
     document.getElementById('nextWork').addEventListener('click', function () { step(1); });
 
@@ -1114,6 +1556,9 @@
     els.lightbox.addEventListener('click', function (e) {
       if (e.target.hasAttribute('data-close')) closeLightbox();
     });
+    document.getElementById('lbPrev').addEventListener('click', function () { lightboxStep(-1); });
+    document.getElementById('lbNext').addEventListener('click', function () { lightboxStep(1); });
+    document.getElementById('lbHire').addEventListener('click', function (e) { e.preventDefault(); openContact(); });
 
     // contact overlay
     document.getElementById('contactLink').addEventListener('click', function (e) { e.preventDefault(); openContact(); });
@@ -1151,6 +1596,11 @@
     initTrail();
     bindParallax();
     render();
+    // restore the last-used view (this session; 'spread' is the old name for the all-at-once view)
+    try {
+      var sv = sessionStorage.getItem('dv-view');
+      if (sv === 'galaxy' || sv === 'spread') setView('galaxy');
+    } catch (e) {}
     // rune fonts often load after first paint — re-centre glyphs once they're ready
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
 
@@ -1159,13 +1609,20 @@
       if (deep) els.splash.hidden = true;
       else setupSplash();
     }
+    // a project URL (/work/<slug>) is a link to a film — open straight onto it
+    if (deep && deep.viaPath) openProject(currentWorks()[active()]);
 
     // back/forward or hand-edited hashes re-route the wheel
     window.addEventListener('hashchange', function () {
       var d = workFromHash(location.hash);
       if (!d) return;
+      if (!els.lightbox.hidden) closeLightbox();
       entered = true;
-      if (d.mode !== state.mode) { state.mode = d.mode; state.idx = d.idx; rebuildMarks(); render(); }
+      if (d.mode !== state.mode) {
+        state.mode = d.mode; state.idx = d.idx;
+        rebuildMarks(); render();
+        if (state.view === 'galaxy') buildGalaxy();   // the cosmos must follow the mode too
+      }
       else if (d.idx !== active()) select(d.idx);
       if (els.splash && !els.splash.hidden) els.splash.hidden = true;
     });
