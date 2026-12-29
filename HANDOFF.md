@@ -17,11 +17,21 @@ project selector, with a CREATIVE / DIRECTOR split-screen entry splash.
   video via Vimeo `<iframe>` embeds.
 
 ## Live / deploy status  (IT IS LIVE)
-- **Git repo:** https://github.com/drew730/hire-drew-site  (pushed via GitHub Desktop)
-- **Host:** Vercel, importing from that repo. Every `git push` auto-redeploys.
+- **Vercel deploys from the PRIVATE repo `drew730/portfolio`** (confirmed Dec 2026: pushing it
+  alone updated production). Its local clone lives INSIDE this folder at `./portfolio/`
+  (git-ignored here). Every push to its `main` auto-redeploys in ~1 minute.
+- **`drew730/hire-drew-site`** (public) is this folder's own `origin` — a mirror. Keep both in
+  step: commit here, then mirror into `./portfolio/` with
+  `rsync -a --delete --exclude='.git' --exclude='/portfolio' --exclude='/hire drew' --exclude='.claude' --exclude='.DS_Store' ./ portfolio/`
+  and commit there with the same message.
+- **Pushing**: command-line `git push` has no credentials on this machine. Push with
+  **GitHub Desktop** (both repos are in its list; "Push origin"). Drew does not use Terminal.
 - **Domain:** hiredrew.com (registered on **GoDaddy**). Canonical + OG point to
-  `https://www.hiredrew.com/` (www is primary).
+  `https://www.hiredrew.com/` (www is primary; apex and http redirect to it).
 - Repo root has `index.html` at top level (do NOT nest it in a subfolder — that caused a 404 earlier).
+- `./hire drew/` is an unrelated empty clone (`drew730/hire-drew`), also git-ignored.
+- Vercel Web Analytics: the script tag is in the page but `/_vercel/insights/script.js` returns
+  404 in production — Analytics still needs to be switched on in the Vercel project dashboard.
 
 ## Local testing
 Serve the folder over http (needed for fonts/Vimeo/`fetch`), e.g.
