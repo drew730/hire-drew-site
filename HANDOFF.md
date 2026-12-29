@@ -30,9 +30,9 @@ project selector, with a CREATIVE / DIRECTOR split-screen entry splash.
   `https://www.hiredrew.com/` (www is primary; apex and http redirect to it).
 - Repo root has `index.html` at top level (do NOT nest it in a subfolder — that caused a 404 earlier).
 - `./hire drew/` is an unrelated empty clone (`drew730/hire-drew`), also git-ignored.
-- **Vercel project:** the live one is `portfolio-bcrw` (team `drew15`) — it owns hiredrew.com and
-  www.hiredrew.com. Two leftover projects (`portfolio`, `portfolio-rnib`) also build from the same
-  repo on every push; they are duplicates and can be deleted in the Vercel dashboard.
+- **Vercel project:** `portfolio-bcrw` (team `drew15`) — it owns hiredrew.com and
+  www.hiredrew.com and is the only project on this repo. (Two duplicate projects from early
+  deploy attempts, `portfolio` and `portfolio-rnib`, were deleted on 2026-12-28.)
 - Vercel Web Analytics: switched ON for `portfolio-bcrw` on 2026-12-28 and verified
   (`/_vercel/insights/script.js` serves 200, page views post). Numbers are in the project's
   Analytics tab.
