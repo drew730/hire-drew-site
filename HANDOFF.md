@@ -30,8 +30,12 @@ project selector, with a CREATIVE / DIRECTOR split-screen entry splash.
   `https://www.hiredrew.com/` (www is primary; apex and http redirect to it).
 - Repo root has `index.html` at top level (do NOT nest it in a subfolder — that caused a 404 earlier).
 - `./hire drew/` is an unrelated empty clone (`drew730/hire-drew`), also git-ignored.
-- Vercel Web Analytics: the script tag is in the page but `/_vercel/insights/script.js` returns
-  404 in production — Analytics still needs to be switched on in the Vercel project dashboard.
+- **Vercel project:** the live one is `portfolio-bcrw` (team `drew15`) — it owns hiredrew.com and
+  www.hiredrew.com. Two leftover projects (`portfolio`, `portfolio-rnib`) also build from the same
+  repo on every push; they are duplicates and can be deleted in the Vercel dashboard.
+- Vercel Web Analytics: switched ON for `portfolio-bcrw` on 2026-12-28 and verified
+  (`/_vercel/insights/script.js` serves 200, page views post). Numbers are in the project's
+  Analytics tab.
 
 ## Local testing
 Serve the folder over http (needed for fonts/Vimeo/`fetch`), e.g.
